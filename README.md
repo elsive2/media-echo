@@ -2,7 +2,6 @@ Stack:
 - Spring Cloud
 - Java 25
 - GraalVM
-- DDD
 - Kubernetes
 - MinIO
 - Cassandra
@@ -13,6 +12,7 @@ Stack:
 - gRPC
 - Keyclock
 - Monitoring
+- Snowflake
 
 Find out:
 - Cassandra
