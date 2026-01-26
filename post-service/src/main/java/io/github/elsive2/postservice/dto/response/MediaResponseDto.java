@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record MediaResponseDto(
     UUID mediaId,
-    UUID uploadId,
+    String uploadId,
     List<PartDto> parts
 ) {
     public record PartDto(

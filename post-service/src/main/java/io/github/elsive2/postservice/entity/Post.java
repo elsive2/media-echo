@@ -5,6 +5,8 @@ import org.springframework.data.cassandra.core.mapping.PrimaryKey;
 import org.springframework.data.cassandra.core.mapping.Table;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 
 @RequiredArgsConstructor
 @Table
@@ -13,7 +15,7 @@ public class Post {
     private final Long id;
     private final String title;
     private final String description;
-    private final Collection<String> tags;
-    private final Collection<String> images;
+    private final Set<String> tags;
+    private final List<String> images;
     private final Long userId;
 }

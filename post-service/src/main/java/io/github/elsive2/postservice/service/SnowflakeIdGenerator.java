@@ -1,4 +1,4 @@
-package io.github.elsive2.postservice.service.common;
+package io.github.elsive2.postservice.service;
 
 import org.springframework.stereotype.Component;
 
