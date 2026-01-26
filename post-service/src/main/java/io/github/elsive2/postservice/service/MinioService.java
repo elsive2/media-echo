@@ -1,7 +1,7 @@
 package io.github.elsive2.postservice.service;
 
 import com.google.common.collect.ImmutableMultimap;
-import io.github.elsive2.postservice.dto.response.MediaResponseDto;
+import io.github.elsive2.postservice.dto.response.PostInitiatedResponseDto;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioAsyncClient;
 import io.minio.MinioClient;
@@ -45,7 +45,7 @@ public class MinioService {
     }
 
     @SneakyThrows
-    public CompletableFuture<MediaResponseDto> preSignMultipartUpload(
+    public CompletableFuture<PostInitiatedResponseDto.MediaResponseDto> preSignMultipartUpload(
             @NotNull String objectKey,
             long fileSizeBytes,
             long partSizeBytes
@@ -57,7 +57,7 @@ public class MinioService {
         ).thenApply((res) -> {
             String uploadId = res.result().uploadId();
 
-            List<MediaResponseDto.PartDto> parts = IntStream.rangeClosed(1, partCount)
+            List<PostInitiatedResponseDto.MediaResponseDto.PartDto> parts = IntStream.rangeClosed(1, partCount)
                     .mapToObj(partNumber -> {
                         try {
                             String url = minioClient.getPresignedObjectUrl(
@@ -72,7 +72,7 @@ public class MinioService {
                                             ))
                                             .build()
                             );
-                            return new MediaResponseDto.PartDto(url, partNumber);
+                            return new PostInitiatedResponseDto.MediaResponseDto.PartDto(url, partNumber);
                         } catch (Exception e) {
                             // TODO: How to handle
                             throw new RuntimeException(e);
@@ -82,7 +82,7 @@ public class MinioService {
 
             // TODO: What is media id
             UUID mediaId = UUID.randomUUID();
-            return new MediaResponseDto(mediaId, uploadId, parts);
+            return new PostInitiatedResponseDto.MediaResponseDto(mediaId, uploadId, parts);
         });
 
     }

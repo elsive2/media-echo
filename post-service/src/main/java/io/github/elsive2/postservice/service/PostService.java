@@ -1,8 +1,6 @@
 package io.github.elsive2.postservice.service;
 
-import io.github.elsive2.postservice.dto.request.MediaDto;
 import io.github.elsive2.postservice.dto.request.PostInitDto;
-import io.github.elsive2.postservice.dto.response.MediaResponseDto;
 import io.github.elsive2.postservice.dto.response.PostInitiatedResponseDto;
 import io.github.elsive2.postservice.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,8 +23,8 @@ public class PostService {
     public PostInitiatedResponseDto init(final PostInitDto requestDto) {
         long id = idGenerator.generateId();
 
-        List<CompletableFuture<MediaResponseDto>> futures = new ArrayList<>();
-        for (MediaDto mediaDto : requestDto.media()) {
+        List<CompletableFuture<PostInitiatedResponseDto.MediaResponseDto>> futures = new ArrayList<>();
+        for (PostInitDto.MediaDto mediaDto : requestDto.media()) {
             UUID mediaId = UUID.randomUUID();
             UUID uploadId = UUID.randomUUID();
 
@@ -40,7 +38,7 @@ public class PostService {
                 futures.toArray(new CompletableFuture[0])
         ).join();
 
-        List<MediaResponseDto> media = futures.stream()
+        List<PostInitiatedResponseDto.MediaResponseDto> media = futures.stream()
                 .map(CompletableFuture::join)
                 .toList();
 
