@@ -1,9 +1,11 @@
 package io.github.elsive2.postservice.dto.request;
 
 import java.util.List;
+import java.util.UUID;
 
 public record PostInitDto(
-    List<MediaDto> media
+    List<MediaDto> media,
+    UUID clientRequestId
 ) {
     public record MediaDto(
         String type,

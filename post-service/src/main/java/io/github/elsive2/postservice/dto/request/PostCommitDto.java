@@ -1,16 +1,21 @@
 package io.github.elsive2.postservice.dto.request;
 
 import java.util.List;
+import java.util.Set;
 
 public record PostCommitDto(
+    Long id,
+    String title,
+    String description,
+    Set<String> tags,
     List<MediaDto> media
 ) {
     public record MediaDto(
-        String uploadUrl,
+        String mediaId,
         List<PartDto> parts
     ) {
         public record PartDto(
-                int part,
+                Integer part,
                 String etag
         ) { }
     }
