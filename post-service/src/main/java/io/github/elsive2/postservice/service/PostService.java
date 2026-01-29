@@ -8,13 +8,12 @@ import io.github.elsive2.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.postservice.entity.cassandra.Post;
 import io.github.elsive2.postservice.entity.redis.PostUploadRequest;
 import io.github.elsive2.postservice.entity.redis.UploadSession;
-import io.github.elsive2.postservice.exception.PostDraftNotFoundException;
+import io.github.elsive2.postservice.exception.ClientException;
 import io.github.elsive2.postservice.repository.PostRepository;
 import io.github.elsive2.postservice.repository.redis.PostUploadRequestRepository;
 import io.github.elsive2.postservice.repository.redis.UploadSessionRepository;
 import io.minio.ObjectWriteResponse;
 import io.minio.messages.Part;
-import io.minio.messages.Upload;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
@@ -107,7 +106,7 @@ public class PostService {
         List<CompletableFuture<ObjectWriteResponse>> futures = new ArrayList<>();
 
         UploadSession uploadSession = uploadSessionRepository.findById(String.valueOf(dto.id()))
-                .orElseThrow(PostDraftNotFoundException::new);
+                .orElseThrow(() -> new ClientException("UPLOAD_SEESION_NOT_FOUND", "Upload session not found"));
 
         Map<UUID, List<String>> groupedUploadSession = uploadSession.getMedia().stream().collect(
                 Collectors.groupingBy(
