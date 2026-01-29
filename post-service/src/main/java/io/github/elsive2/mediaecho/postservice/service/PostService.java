@@ -3,11 +3,12 @@ package io.github.elsive2.mediaecho.postservice.service;
 import io.github.elsive2.mediaecho.postservice.dto.PreSignMultipartUploadDto;
 import io.github.elsive2.mediaecho.postservice.dto.request.PostCommitDto;
 import io.github.elsive2.mediaecho.postservice.dto.request.PostInitDto;
-import io.github.elsive2.mediaecho.postservice.dto.response.PostCreatedDto;
+import io.github.elsive2.mediaecho.postservice.dto.response.PostDto;
 import io.github.elsive2.mediaecho.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.mediaecho.postservice.entity.cassandra.Post;
 import io.github.elsive2.mediaecho.postservice.entity.redis.PostUploadRequest;
 import io.github.elsive2.mediaecho.postservice.entity.redis.UploadSession;
+import io.github.elsive2.mediaecho.postservice.mapper.PostMapper;
 import io.github.elsive2.mediaecho.postservice.repository.cassandra.PostRepository;
 import io.github.elsive2.mediaecho.postservice.repository.redis.PostUploadRequestRepository;
 import io.github.elsive2.mediaecho.postservice.repository.redis.UploadSessionRepository;
@@ -31,6 +32,7 @@ public class PostService {
     private final MinioService minioService;
     private final UploadSessionRepository uploadSessionRepository;
     private final PostUploadRequestRepository postUploadRequestRepository;
+    private final PostMapper postMapper;
 
     @NotNull
     public PostInitiatedDto init(@NotNull final PostInitDto dto) {
@@ -103,7 +105,7 @@ public class PostService {
     }
 
     @NotNull
-    public PostCreatedDto commit(@NotNull final PostCommitDto dto) {
+    public PostDto commit(@NotNull final PostCommitDto dto) {
         // todo: transaction
         UploadSession uploadSession = uploadSessionRepository.findById(String.valueOf(dto.id()))
                 .orElseThrow(() -> new ClientException("UPLOAD_SESSION_NOT_FOUND", "Upload session not found"));
@@ -149,6 +151,6 @@ public class PostService {
 
         postRepository.save(post);
 
-        return PostCreatedDto.builder().build();
+        return postMapper.toDto(post);
     }
 }

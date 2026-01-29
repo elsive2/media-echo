@@ -2,7 +2,7 @@ package io.github.elsive2.mediaecho.postservice.handler.http;
 
 import io.github.elsive2.mediaecho.postservice.dto.request.PostCommitDto;
 import io.github.elsive2.mediaecho.postservice.dto.request.PostInitDto;
-import io.github.elsive2.mediaecho.postservice.dto.response.PostCreatedDto;
+import io.github.elsive2.mediaecho.postservice.dto.response.PostDto;
 import io.github.elsive2.mediaecho.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.mediaecho.postservice.service.PostService;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ public class PostController {
     }
 
     @PostMapping("/commit")
-    public PostCreatedDto commit(@RequestBody final PostCommitDto dto) {
+    public PostDto commit(@RequestBody final PostCommitDto dto) {
         return postService.commit(dto);
     }
 }

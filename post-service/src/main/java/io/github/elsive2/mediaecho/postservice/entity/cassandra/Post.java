@@ -1,6 +1,7 @@
 package io.github.elsive2.mediaecho.postservice.entity.cassandra;
 
 import lombok.Builder;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.cassandra.core.mapping.PrimaryKey;
 import org.springframework.data.cassandra.core.mapping.Table;
@@ -8,6 +9,7 @@ import org.springframework.data.cassandra.core.mapping.Table;
 import java.util.List;
 import java.util.Set;
 
+@Getter
 @Builder
 @RequiredArgsConstructor
 @Table
