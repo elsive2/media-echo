@@ -1,1 +1,2 @@
 io.github.elsive2.mediaecho.sharedcontext.autoconfig.ExceptionHandlingAutoConfiguration
+io.github.elsive2.mediaecho.sharedcontext.autoconfig.CommonServicesAutoConfiguration
