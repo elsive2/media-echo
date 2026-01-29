@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.service;
+package io.github.elsive2.mediaecho.sharedcontext.service;
 
 import org.springframework.stereotype.Component;
 

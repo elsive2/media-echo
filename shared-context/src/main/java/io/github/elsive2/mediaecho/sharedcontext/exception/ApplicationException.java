@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.exception;
+package io.github.elsive2.mediaecho.sharedcontext.exception;
 
 import lombok.Getter;
 

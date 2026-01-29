@@ -49,10 +49,20 @@ services:
     volumes:
       - ./config/redis.conf:/usr/local/etc/redis/redis.conf
     command: [ "redis-server", "/usr/local/etc/redis/redis.conf" ]
+
+  nexus:
+    image: sonatype/nexus3:3.68.1
+    container_name: nexus
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    volumes:
+      - nexus-data:/nexus-data
 volumes:
   cassandra-node-1:
   minio_data:
     driver: local
+  nexus-data:
 
 networks:
   cassandra-net:

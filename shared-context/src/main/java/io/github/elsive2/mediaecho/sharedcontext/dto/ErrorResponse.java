@@ -1,7 +1,7 @@
-package io.github.elsive2.mediaecho.postservice.dto.response;
+package io.github.elsive2.mediaecho.sharedcontext.dto;
 
 
-import io.github.elsive2.mediaecho.postservice.exception.ApplicationException;
+import io.github.elsive2.mediaecho.sharedcontext.exception.ApplicationException;
 import org.slf4j.MDC;
 
 public record ErrorResponse(
