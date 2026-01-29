@@ -1,4 +1,4 @@
-package io.github.elsive2.feedservice;
+package io.github.elsive2.mediaecho.feedservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
