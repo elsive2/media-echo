@@ -89,8 +89,10 @@ public class MinioService {
                             );
                             return new PartDto(url, partNumber);
                         } catch (Exception e) {
-                            // TODO: How to handle
-                            throw new RuntimeException(e);
+                            throw new IllegalStateException(
+                                    "Failed to generate presigned URL for part " + partNumber,
+                                    e
+                            );
                         }
                     })
                     .toList();

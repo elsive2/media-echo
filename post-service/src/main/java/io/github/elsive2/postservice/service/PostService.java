@@ -6,9 +6,11 @@ import io.github.elsive2.postservice.dto.request.PostInitDto;
 import io.github.elsive2.postservice.dto.response.PostCreatedDto;
 import io.github.elsive2.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.postservice.entity.cassandra.Post;
+import io.github.elsive2.postservice.entity.redis.PostUploadRequest;
 import io.github.elsive2.postservice.entity.redis.UploadSession;
 import io.github.elsive2.postservice.exception.PostDraftNotFoundException;
 import io.github.elsive2.postservice.repository.PostRepository;
+import io.github.elsive2.postservice.repository.redis.PostUploadRequestRepository;
 import io.github.elsive2.postservice.repository.redis.UploadSessionRepository;
 import io.minio.ObjectWriteResponse;
 import io.minio.messages.Part;
@@ -29,17 +31,42 @@ public class PostService {
     private final SnowflakeIdGenerator idGenerator;
     private final MinioService minioService;
     private final UploadSessionRepository uploadSessionRepository;
+    private final PostUploadRequestRepository postUploadRequestRepository;
 
     @NotNull
     public PostInitiatedDto init(@NotNull final PostInitDto dto) {
-        // TODO: Check idempotent key, same data but new pre-signed urls
-        UUID uuid = dto.clientRequestId();
+        List<CompletableFuture<PreSignMultipartUploadDto>> futures = new ArrayList<>();
+
+        UUID idempotentKey = dto.clientRequestId();
+
+        Optional<PostUploadRequest> postUploadRequestOpt = postUploadRequestRepository.findById(idempotentKey);
+
+        if (postUploadRequestOpt.isPresent()) {
+            PostUploadRequest postUploadRequest = postUploadRequestOpt.get();
+
+            for (PostUploadRequest.Media mediaEl : postUploadRequest.getMedia()) {
+                CompletableFuture<PreSignMultipartUploadDto> media = minioService.preSignMultipartUpload(
+                        mediaEl.id().toString(), mediaEl.size()
+                );
+
+                futures.add(media);
+            }
+
+            List<PostInitiatedDto.MediaResponseDto> media = futures.stream()
+                    .map(CompletableFuture::join)
+                    .map(res -> PostInitiatedDto.MediaResponseDto.builder()
+                            .mediaId(res.mediaId())
+                            .parts(res.parts())
+                            .build())
+                    .toList();
+
+            return new PostInitiatedDto(postUploadRequest.getPostId(), media);
+        }
 
         long postId = idGenerator.generateId();
 
         List<UploadSession.Media> sessionMedia = new ArrayList<>();
-        List<CompletableFuture<PreSignMultipartUploadDto>> futures = new ArrayList<>();
-
+        List<PostUploadRequest.Media> requestMedia = new ArrayList<>();
         for (PostInitDto.MediaDto mediaDto : dto.media()) {
             UUID mediaId = UUID.randomUUID();
 
@@ -48,22 +75,29 @@ public class PostService {
             );
 
             futures.add(media);
+            requestMedia.add(new PostUploadRequest.Media(mediaId, mediaDto.size()));
         }
 
-        List<PostInitiatedDto.MediaResponseDto> media = futures.stream()
-                .map(CompletableFuture::join)
-                .peek(res -> sessionMedia.add(
-                        new UploadSession.Media(res.mediaId(), res.uploadUrl())
-                ))
-                .map(res -> PostInitiatedDto.MediaResponseDto.builder()
-                        .mediaId(res.mediaId())
-                        .parts(res.parts())
-                        .build()
-                )
-                .toList();
+        List<PostInitiatedDto.MediaResponseDto> media =
+                futures.stream()
+                        .map(CompletableFuture::join)
+                        .map(res -> {
+                            sessionMedia.add(
+                                    new UploadSession.Media(res.mediaId(), res.uploadUrl())
+                            );
+
+                            return PostInitiatedDto.MediaResponseDto.builder()
+                                    .mediaId(res.mediaId())
+                                    .parts(res.parts())
+                                    .build();
+                        })
+                        .toList();
 
         UploadSession uploadSession = new UploadSession(postId, sessionMedia);
         uploadSessionRepository.save(uploadSession);
+
+        PostUploadRequest postUploadRequest = new PostUploadRequest(idempotentKey, postId, requestMedia);
+        postUploadRequestRepository.save(postUploadRequest);
 
         return new PostInitiatedDto(postId, media);
     }
