@@ -8,12 +8,11 @@ import io.github.elsive2.mediaecho.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.mediaecho.postservice.entity.cassandra.Post;
 import io.github.elsive2.mediaecho.postservice.entity.redis.PostUploadRequest;
 import io.github.elsive2.mediaecho.postservice.entity.redis.UploadSession;
-import io.github.elsive2.mediaecho.postservice.repository.PostRepository;
+import io.github.elsive2.mediaecho.postservice.repository.cassandra.PostRepository;
 import io.github.elsive2.mediaecho.postservice.repository.redis.PostUploadRequestRepository;
 import io.github.elsive2.mediaecho.postservice.repository.redis.UploadSessionRepository;
 import io.github.elsive2.mediaecho.sharedcontext.exception.ClientException;
 import io.github.elsive2.mediaecho.sharedcontext.service.SnowflakeIdGenerator;
-import io.minio.ObjectWriteResponse;
 import io.minio.messages.Part;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +34,7 @@ public class PostService {
 
     @NotNull
     public PostInitiatedDto init(@NotNull final PostInitDto dto) {
+        // todo: refactoring
         List<CompletableFuture<PreSignMultipartUploadDto>> futures = new ArrayList<>();
 
         UUID idempotentKey = dto.clientRequestId();
@@ -104,10 +104,9 @@ public class PostService {
 
     @NotNull
     public PostCreatedDto commit(@NotNull final PostCommitDto dto) {
-        List<CompletableFuture<ObjectWriteResponse>> futures = new ArrayList<>();
-
+        // todo: transaction
         UploadSession uploadSession = uploadSessionRepository.findById(String.valueOf(dto.id()))
-                .orElseThrow(() -> new ClientException("UPLOAD_SEESION_NOT_FOUND", "Upload session not found"));
+                .orElseThrow(() -> new ClientException("UPLOAD_SESSION_NOT_FOUND", "Upload session not found"));
 
         Map<UUID, List<String>> groupedUploadSession = uploadSession.getMedia().stream().collect(
                 Collectors.groupingBy(
@@ -130,21 +129,25 @@ public class PostService {
                 continue;
             }
 
-            // Join all parts
-            futures.add(minioService.completeMultipartUpload(
-                    mediaEl.mediaId(), parts, uploadUrls.getFirst()
-            ));
+//            minioService.completeMultipartUpload(
+//                    mediaEl.mediaId(), parts, uploadUrls.getFirst()
+//            );
         }
 
-        futures.forEach(CompletableFuture::join);
+        List<String> images = dto.media()
+                .stream()
+                .map(PostCommitDto.MediaDto::mediaId)
+                .toList();
 
-        Post.builder()
+        Post post = Post.builder()
                 .id(dto.id())
                 .title(dto.title())
                 .description(dto.description())
-//                .images()
-                .userId(1L)
+                .images(images)
+                .userId(1L) // TODO: User
                 .build();
+
+        postRepository.save(post);
 
         return PostCreatedDto.builder().build();
     }
