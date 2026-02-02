@@ -34,8 +34,11 @@ public class PostService {
     private final PostUploadRequestRepository postUploadRequestRepository;
     private final PostMapper postMapper;
 
+    // todo: cqrs?
     @NotNull
     public PostInitiatedDto init(@NotNull final PostInitDto dto) {
+        // todo: check idempotency with identity String redisKey = "idem:" + userId + ":" + idempotencyKey;
+
         // todo: refactoring
         List<CompletableFuture<PreSignMultipartUploadDto>> futures = new ArrayList<>();
 
@@ -152,5 +155,17 @@ public class PostService {
         postRepository.save(post);
 
         return postMapper.toDto(post);
+    }
+
+    @NotNull
+    public PostDto findById(@NotNull final Long id) {
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> postNotFound(id));
+
+        return postMapper.toDto(post);
+    }
+
+    private ClientException postNotFound(final Long id) {
+        return new ClientException("POST_NOT_FOUND", "Post #%d not found".formatted(id));
     }
 }

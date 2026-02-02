@@ -10,7 +10,7 @@ description = 'shared-context'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21) // strongly recommended
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -26,8 +26,8 @@ dependencyManagement {
 
 dependencies {
     api 'org.springframework.boot:spring-boot-autoconfigure'
+    compileOnly 'org.springframework.boot:spring-boot-starter'
     compileOnly 'org.springframework.boot:spring-boot-starter-webmvc'
-
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 }

@@ -5,4 +5,5 @@ import org.springframework.data.cassandra.repository.CassandraRepository;
 import org.springframework.data.repository.CrudRepository;
 
 public interface PostRepository extends CassandraRepository<Post, Long> {
+
 }

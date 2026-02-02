@@ -4,26 +4,35 @@ import io.github.elsive2.mediaecho.postservice.dto.response.PostDto;
 import io.github.elsive2.mediaecho.postservice.entity.cassandra.Post;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
-import java.util.List;
+import java.util.ArrayList;
 
 @Component
 public class PostMapper {
     @NotNull
     public PostDto toDto(@NotNull final Post post) {
-        List<PostDto.MediaDto> media = post.getImages().stream()
-                .map(PostDto.MediaDto::new) // todo: build image url
-                .toList();
+        PostDto.PostDtoBuilder postBuilder = PostDto.builder();
 
-        List<PostDto.TagDto> tags = post.getTags().stream()
-                .map(PostDto.TagDto::new)
-                .toList();
+        if (!CollectionUtils.isEmpty(post.getImages())) {
+            postBuilder.media(post.getImages().stream()
+                    .map(PostDto.MediaDto::new) // todo: build image url
+                    .toList());
+        } else {
+            postBuilder.media(new ArrayList<>());
+        }
 
-        return PostDto.builder()
+        if (!CollectionUtils.isEmpty(post.getTags())) {
+            postBuilder.tags(post.getTags().stream()
+                    .map(PostDto.TagDto::new)
+                    .toList());
+        } else {
+            postBuilder.tags(new ArrayList<>());
+        }
+
+        return postBuilder
                 .id(post.getId())
                 .title(post.getTitle())
-                .media(media)
-                .tags(tags)
                 .build();
     }
 }

@@ -6,10 +6,8 @@ import io.github.elsive2.mediaecho.postservice.dto.response.PostDto;
 import io.github.elsive2.mediaecho.postservice.dto.response.PostInitiatedDto;
 import io.github.elsive2.mediaecho.postservice.service.PostService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/posts")
 @RequiredArgsConstructor

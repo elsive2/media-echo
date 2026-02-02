@@ -35,7 +35,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-data-cassandra'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-    implementation("io.github.elsive2.mediaecho:shared-context:0.0.2-SNAPSHOT")
+    implementation("io.github.elsive2.mediaecho:shared-context")
     implementation("io.minio:minio:8.6.0")
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'

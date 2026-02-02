@@ -1,1 +1,3 @@
 rootProject.name = 'post-service'
+
+includeBuild("../shared-context")

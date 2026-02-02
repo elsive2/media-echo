@@ -6,9 +6,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.cassandra.core.mapping.PrimaryKey;
 import org.springframework.data.cassandra.core.mapping.Table;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+// todo: how to separate packages
 @Getter
 @Builder
 @RequiredArgsConstructor
@@ -18,7 +21,9 @@ public class Post {
     private final Long id;
     private final String title;
     private final String description;
-    private final Set<String> tags;
-    private final List<String> images;
+    @Builder.Default
+    private final Set<String> tags = new HashSet<>();
+    @Builder.Default
+    private final List<String> images = new ArrayList<>();
     private final Long userId;
 }

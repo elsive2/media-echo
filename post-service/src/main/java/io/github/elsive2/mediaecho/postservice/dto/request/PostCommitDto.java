@@ -3,6 +3,7 @@ package io.github.elsive2.mediaecho.postservice.dto.request;
 import java.util.List;
 import java.util.Set;
 
+// todo: validation
 public record PostCommitDto(
     Long id,
     String title,
