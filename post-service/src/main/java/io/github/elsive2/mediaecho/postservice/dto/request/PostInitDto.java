@@ -1,14 +1,17 @@
 package io.github.elsive2.mediaecho.postservice.dto.request;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.List;
 import java.util.UUID;
 
 public record PostInitDto(
-    List<MediaDto> media,
-    UUID clientRequestId
+    @Valid List<MediaDto> media,
+    @NotNull UUID clientRequestId
 ) {
     public record MediaDto(
-        String type,
+        @NotNull String type,
         long size
     ) {  }
 }

@@ -4,10 +4,22 @@
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/shared-context" name="shared-context">
+                <projects>
+                  <project path="$PROJECT_DIR$/shared-context" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="externalProjectPath" value="$PROJECT_DIR$/feed-service" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/feed-service" />
+            <option value="$PROJECT_DIR$/shared-context" />
           </set>
         </option>
       </GradleProjectSettings>

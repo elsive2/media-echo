@@ -1,23 +1,28 @@
 package io.github.elsive2.mediaecho.postservice.dto.request;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import org.hibernate.validator.constraints.Length;
+
 import java.util.List;
 import java.util.Set;
 
-// todo: validation
 public record PostCommitDto(
-    Long id,
-    String title,
-    String description,
-    Set<String> tags,
-    List<MediaDto> media
+        @NotNull @Positive Long id,
+        @NotNull @Length(min = 2, max = 255) String title,
+        @NotNull @Length(min = 2) String description,
+        @Valid Set<@Length(min = 2, max = 255) String> tags,
+        @Valid List<MediaDto> media
 ) {
     public record MediaDto(
-        String mediaId,
-        List<PartDto> parts
+            @NotNull String mediaId,
+            @Valid List<PartDto> parts
     ) {
         public record PartDto(
-                Integer part,
-                String etag
-        ) { }
+                @NotNull @Positive Integer part,
+                @NotNull String etag
+        ) {  }
     }
 }
+
