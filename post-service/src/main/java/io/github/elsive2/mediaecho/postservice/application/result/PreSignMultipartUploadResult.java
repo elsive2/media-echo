@@ -1,15 +1,17 @@
 package io.github.elsive2.mediaecho.postservice.application.result;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.List;
 import java.util.UUID;
 
 public record PreSignMultipartUploadResult (
-        String uploadUrl,
-        List<PartDto> parts,
-        UUID mediaId
+        @NotNull String uploadId,
+        @NotNull List<PartDto> parts,
+        @NotNull UUID mediaId
 ) {
     public record PartDto(
-            String uploadUrl,
-            int part
+            @NotNull String uploadUrl,
+            @NotNull Integer part
     ) { }
 }

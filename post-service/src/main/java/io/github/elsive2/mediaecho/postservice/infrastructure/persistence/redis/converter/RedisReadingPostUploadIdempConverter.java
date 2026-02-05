@@ -7,21 +7,21 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-import static io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.entity.PostUploadIdempEntity.PostUploadIdempEntityId;
+import static io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.entity.UploadSessionEntity.UploadSessionEntityId;
 
 @Component
 @Slf4j
 @ReadingConverter
-public final class RedisReadingPostUploadIdempConverter implements Converter<String, PostUploadIdempEntityId> {
+public final class RedisReadingPostUploadIdempConverter implements Converter<String, UploadSessionEntityId> {
 
     @Override
-    public PostUploadIdempEntityId convert(String source) {
+    public UploadSessionEntityId convert(String source) {
         try {
             String[] splitKey = source.split(":");
             UUID clientRequestId = UUID.fromString(splitKey[1]);
             UUID userId = UUID.fromString(splitKey[2]);
 
-            return new PostUploadIdempEntityId(clientRequestId, userId);
+            return new UploadSessionEntityId(clientRequestId, userId);
         } catch (RuntimeException e) {
             log.error("Something went wrong while reading post upload from redis");
             throw e;
