@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.old.config;
+package io.github.elsive2.mediaecho.postservice.infrastructure.config;
 
 import io.minio.MinioAsyncClient;
 import io.minio.MinioClient;

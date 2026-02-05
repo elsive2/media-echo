@@ -1,8 +1,8 @@
-package io.github.elsive2.mediaecho.postservice.old.service;
+package io.github.elsive2.mediaecho.postservice.infrastructure.service;
 
 import com.google.common.collect.ImmutableMultimap;
-import io.github.elsive2.mediaecho.postservice.old.dto.PartDto;
-import io.github.elsive2.mediaecho.postservice.old.dto.PreSignMultipartUploadDto;
+import io.github.elsive2.mediaecho.postservice.application.ports.FileStorage;
+import io.github.elsive2.mediaecho.postservice.application.result.PreSignMultipartUploadResult;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioAsyncClient;
 import io.minio.MinioClient;
@@ -24,7 +24,7 @@ import java.util.stream.IntStream;
 
 @RequiredArgsConstructor
 @Service
-public class MinioService {
+public class MinioService implements FileStorage {
     public static final ImmutableMultimap<String, String> EMPTY_MAP = ImmutableMultimap.of();
     public static final int PREFLIGHT_TTL_MINUTES = 15;
 
@@ -55,7 +55,7 @@ public class MinioService {
 
     @NotNull
     @SneakyThrows
-    public CompletableFuture<PreSignMultipartUploadDto> preSignMultipartUpload(
+    public CompletableFuture<PreSignMultipartUploadResult> preSignMultipartUpload(
             @NotNull String objectKey,
             long fileSizeBytes
     ) {
@@ -66,7 +66,7 @@ public class MinioService {
         ).thenApply((res) -> {
             String uploadId = res.result().uploadId();
 
-            List<PartDto> parts = IntStream.rangeClosed(1, partCount)
+            List<PreSignMultipartUploadResult.PartDto> parts = IntStream.rangeClosed(1, partCount)
                     .mapToObj(partNumber -> {
                         try {
                             String url = minioClient.getPresignedObjectUrl(
@@ -81,7 +81,7 @@ public class MinioService {
                                             ))
                                             .build()
                             );
-                            return new PartDto(url, partNumber);
+                            return new PreSignMultipartUploadResult.PartDto(url, partNumber);
                         } catch (Exception e) {
                             throw new IllegalStateException(
                                     "Failed to generate presigned URL for part " + partNumber,
@@ -90,7 +90,7 @@ public class MinioService {
                         }
                     })
                     .toList();
-            return new PreSignMultipartUploadDto(uploadId, parts, UUID.fromString(objectKey));
+            return new PreSignMultipartUploadResult(uploadId, parts, UUID.fromString(objectKey));
         });
     }
 

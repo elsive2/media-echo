@@ -2,9 +2,10 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.http;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostInitCommand;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCase;
-import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCaseImpl;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostInitRequest;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.SuccessResponse;
+import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostCommitRequest;
+import io.github.elsive2.mediaecho.postservice.old.dto.response.PostDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -27,6 +28,11 @@ public class PostController {
         postInitUseCase.handle(command);
 
         return new SuccessResponse("created");
+    }
+
+    @PostMapping("/commit")
+    public PostDto commit(@Valid @RequestBody final PostCommitRequest dto) {
+        return postService.commit(dto);
     }
 
     @NotNull

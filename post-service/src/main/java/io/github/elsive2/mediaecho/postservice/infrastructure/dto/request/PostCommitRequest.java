@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.old.dto.request;
+package io.github.elsive2.mediaecho.postservice.infrastructure.dto.request;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-public record PostCommitDto(
+public record PostCommitRequest(
         @NotNull @Positive Long id,
         @NotNull @Length(min = 2, max = 255) String title,
         @NotNull @Length(min = 2) String description,

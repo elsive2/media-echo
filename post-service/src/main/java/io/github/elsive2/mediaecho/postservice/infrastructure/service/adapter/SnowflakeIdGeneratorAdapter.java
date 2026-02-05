@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.infrastructure.adapter;
+package io.github.elsive2.mediaecho.postservice.infrastructure.service.adapter;
 
 import io.github.elsive2.mediaecho.postservice.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.sharedcontext.service.SnowflakeIdGenerator;

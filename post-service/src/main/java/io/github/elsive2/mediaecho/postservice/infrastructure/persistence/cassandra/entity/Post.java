@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.old.entity.cassandra;
+package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity;
 
 import lombok.Builder;
 import lombok.Getter;
