@@ -13,6 +13,10 @@ Stack:
 - Keyclock
 - Monitoring
 - Snowflake
+- Clean Architecture
+- Saga
+- CQRS
+- DDD
 
 Find out:
 - Cassandra
