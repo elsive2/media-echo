@@ -1,7 +1,9 @@
 package io.github.elsive2.mediaecho.sharedcontext.exception;
 
-public class SystemException extends ApplicationException {
-    public SystemException(String code, String message) {
-        super(code, message, true);
+import java.util.Map;
+
+public class SystemException extends DomainException {
+    public SystemException(String code, String message, Map<String, Object> details) {
+        super(code, message, true, details);
     }
 }

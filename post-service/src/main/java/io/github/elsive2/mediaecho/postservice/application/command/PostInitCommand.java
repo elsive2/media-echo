@@ -1,6 +1,5 @@
 package io.github.elsive2.mediaecho.postservice.application.command;
 
-import io.github.elsive2.mediaecho.postservice.old.dto.request.PostInitDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

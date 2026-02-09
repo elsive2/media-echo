@@ -12,14 +12,14 @@ import java.util.*;
 @Builder
 @RequiredArgsConstructor
 @Table
-public class Post {
+public class PostEntity {
     @PrimaryKey
     private final Long id;
     private final String title;
     private final String description;
     @Builder.Default
-    private final Set<String> tags = new HashSet<>();
+    private final Set<UUID> tags = new HashSet<>();
     @Builder.Default
-    private final List<UUID> images = new ArrayList<>();
+    private final Set<UUID> images = new HashSet<>();
     private final Long userId;
 }

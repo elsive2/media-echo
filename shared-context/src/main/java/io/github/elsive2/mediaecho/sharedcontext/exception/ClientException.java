@@ -1,7 +1,9 @@
 package io.github.elsive2.mediaecho.sharedcontext.exception;
 
-public class ClientException extends ApplicationException {
-    public ClientException(String code, String message) {
-        super(code, message, false);
+import java.util.Map;
+
+public class ClientException extends DomainException {
+    public ClientException(String code, String message, Map<String, Object> details) {
+        super(code, message, false, details);
     }
 }

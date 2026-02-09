@@ -1,4 +1,8 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
-public record TagId(Long id) {
+import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
+
+public record TagId(@NotNull UUID id) {
 }

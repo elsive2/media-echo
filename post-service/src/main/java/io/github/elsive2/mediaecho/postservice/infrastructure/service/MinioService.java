@@ -24,7 +24,7 @@ import java.util.stream.IntStream;
 
 @RequiredArgsConstructor
 @Service
-public class MinioService implements FileStorage {
+public class MinioService {
     public static final ImmutableMultimap<String, String> EMPTY_MAP = ImmutableMultimap.of();
     public static final int PREFLIGHT_TTL_MINUTES = 15;
 
@@ -84,7 +84,7 @@ public class MinioService implements FileStorage {
                             return new PreSignMultipartUploadResult.PartDto(url, partNumber);
                         } catch (Exception e) {
                             throw new IllegalStateException(
-                                    "Failed to generate presigned URL for part " + partNumber,
+                                    "Failed to generate presigned URL for partNum " + partNumber,
                                     e
                             );
                         }

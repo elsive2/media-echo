@@ -1,21 +1,25 @@
 package io.github.elsive2.mediaecho.sharedcontext.dto;
 
 
-import io.github.elsive2.mediaecho.sharedcontext.exception.ApplicationException;
+import io.github.elsive2.mediaecho.sharedcontext.exception.DomainException;
 import org.slf4j.MDC;
+
+import java.util.Map;
 
 public record ErrorResponse(
     String code,
     String message,
     boolean retryable,
-    String traceId
+    String traceId,
+    Map<String, Object> details
 ) {
-    public static ErrorResponse of(ApplicationException e) {
+    public static ErrorResponse of(DomainException e) {
         return new ErrorResponse(
                 e.getCode(),
                 e.getMessage(),
                 e.getRetryable(),
-                MDC.get("traceId")
+                MDC.get("traceId"),
+                e.getDetails()
         );
     }
 
@@ -24,7 +28,8 @@ public record ErrorResponse(
                 "INTERNAL_ERROR",
                 "Unexpected error",
                 false,
-                MDC.get("traceId")
+                MDC.get("traceId"),
+                Map.of()
         );
     }
 }

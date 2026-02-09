@@ -14,23 +14,18 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @RedisHash(value = "UploadSession", timeToLive = 600)
-public class UploadSessionEntity {
+public class UploadSession {
     @Id
-    private @NotNull UploadSessionEntityId id;
-    private @NotNull List<UploadSessionEntityMedia> uploadSessionEntityMedia;
-    private @NotNull Long postId;
+    private @NotNull UploadSessionId id;
+    private @NotNull List<UploadSessionMedia> media;
 
-    public record UploadSessionEntityMedia(
+    public record UploadSessionMedia(
             @NotNull UUID id,
-            @NotNull String uploadId,
-            @NotNull Long size
+            @NotNull String uploadId
     ) { }
 
-    /**
-     * idemp:{clientRequestId}:{userId}
-     */
-    public record UploadSessionEntityId(
-            @NotNull UUID userId,
-            @NotNull UUID clientRequestId
+    public record UploadSessionId(
+            @NotNull Long postId,
+            @NotNull UUID userId
     ) { }
 }

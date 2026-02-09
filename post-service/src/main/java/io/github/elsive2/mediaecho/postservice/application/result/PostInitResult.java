@@ -8,17 +8,6 @@ import java.util.UUID;
 @Builder
 public record PostInitResult(
         long id,
-        List<MediaResult> media
-) {
-    @Builder
-    public record MediaResult(
-            UUID mediaId,
-            List<PartResult> parts
-    ) { }
-
-    public record PartResult(
-            String uploadUrl,
-            int part
-    ) { }
-}
+        List<? extends MediaResult> media
+) { }
 

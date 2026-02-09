@@ -1,7 +1,9 @@
 package io.github.elsive2.mediaecho.sharedcontext.exception;
 
-public class ConflictException extends ApplicationException {
-    public ConflictException(String code, String message) {
-        super(code, message, false);
+import java.util.Map;
+
+public class ConflictException extends DomainException {
+    public ConflictException(String code, String message, Map<String, Object> details) {
+        super(code, message, false, details);
     }
 }

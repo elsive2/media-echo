@@ -1,11 +1,11 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
+import io.github.elsive2.mediaecho.sharedcontext.dto.DomainEvent;
 import lombok.Builder;
-import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
 @Builder
 public record Post(
@@ -17,5 +17,21 @@ public record Post(
         UserId userId,
         Status status
 ) {
-    // Invariants
+    public static final List<DomainEvent> events = new ArrayList<>();
+
+    public static final int MAX_MEDIA_SIZE = 100;
+
+    public static void initPost(final int mediaSize) {
+        if (mediaSize < MAX_MEDIA_SIZE) {
+            throw new MaxMediaSizeExceededException(mediaSize, MAX_MEDIA_SIZE);
+        }
+
+        events.add(new PostInitializedEvent());
+    }
+
+    public static List<DomainEvent> pullEvents() {
+        List<DomainEvent> domainEvents = List.copyOf(events);
+        events.clear();
+        return domainEvents;
+    }
 }
