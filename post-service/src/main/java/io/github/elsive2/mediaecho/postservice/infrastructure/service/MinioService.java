@@ -1,7 +1,6 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.service;
 
 import com.google.common.collect.ImmutableMultimap;
-import io.github.elsive2.mediaecho.postservice.application.ports.FileStorage;
 import io.github.elsive2.mediaecho.postservice.application.result.PreSignMultipartUploadResult;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioAsyncClient;

@@ -4,10 +4,7 @@ import io.github.elsive2.mediaecho.postservice.application.command.PostInitComma
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCase;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostInitRequest;
-import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.SuccessResponse;
-import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostCommitRequest;
 import io.github.elsive2.mediaecho.postservice.infrastructure.service.IdempotencyExecutor;
-import io.github.elsive2.mediaecho.postservice.old.dto.response.PostDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;

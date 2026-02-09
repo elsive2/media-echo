@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public final class PrepareUploadServiceImpl implements PrepareUploadService {
+public final class MinioPrepareUploadService implements PrepareUploadService {
     private final MinioService minioService;
     private final UploadSessionRepository uploadSessionRepository;
 
