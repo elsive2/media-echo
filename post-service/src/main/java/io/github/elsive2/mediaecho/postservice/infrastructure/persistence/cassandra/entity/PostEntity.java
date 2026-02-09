@@ -21,5 +21,5 @@ public class PostEntity {
     private final Set<UUID> tags = new HashSet<>();
     @Builder.Default
     private final Set<UUID> images = new HashSet<>();
-    private final Long userId;
+    private final UUID userId;
 }

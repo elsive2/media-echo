@@ -6,6 +6,8 @@ import lombok.Builder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Builder
 public record Post(
@@ -13,13 +15,14 @@ public record Post(
         String title,
         String description,
         Set<TagId> tags,
-        Set<MediaId> images,
+        Set<Media> images,
         UserId userId,
         Status status
 ) {
     public static final List<DomainEvent> events = new ArrayList<>();
 
-    public static final int MAX_MEDIA_SIZE = 100;
+    public static final int MAX_MEDIA_SIZE = 20;
+    public static final int MAX_TAGS_COUNT = 50;
 
     public static void initPost(final int mediaSize) {
         if (mediaSize < MAX_MEDIA_SIZE) {
@@ -27,6 +30,30 @@ public record Post(
         }
 
         events.add(new PostInitializedEvent());
+    }
+
+    public static Post create(
+            Long id,
+            String title,
+            String description,
+            Set<UUID> tags,
+            List<UUID> media,
+            UUID userId) {
+        PostId postId = new PostId(id);
+
+        if (tags.size() > MAX_TAGS_COUNT) {
+            throw new MaxTagsCountExceededException(tags.size(), MAX_TAGS_COUNT);
+        }
+
+        return new Post(
+                postId,
+                title,
+                description,
+                tags.stream().map(TagId::new).collect(Collectors.toSet()),
+                media.stream().map(mediaId -> new Media(mediaId, postId, 0L)).collect(Collectors.toSet()),
+                new UserId(userId),
+                Status.PUBLISHED
+        );
     }
 
     public static List<DomainEvent> pullEvents() {

@@ -5,7 +5,7 @@ import io.github.elsive2.mediaecho.postservice.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.result.MediaResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;
-import io.github.elsive2.mediaecho.postservice.domain.post.MediaId;
+import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import io.github.elsive2.mediaecho.postservice.domain.post.Post;
 import io.github.elsive2.mediaecho.postservice.domain.post.PostId;
 import lombok.RequiredArgsConstructor;
@@ -26,11 +26,11 @@ public final class PostInitUseCaseImpl implements PostInitUseCase {
 
         Post.initPost(command.media().size());
 
-        List<MediaId> mediaIds = command.media().stream().map(media ->
-            new MediaId(UUID.randomUUID(), new PostId(postId), media.size())
+        List<Media> media = command.media().stream().map(mediaDto ->
+            new Media(UUID.randomUUID(), new PostId(postId), mediaDto.size())
         ).toList();
 
-        List<? extends MediaResult> mediaResult = prepareUploadService.prepareUpload(mediaIds, postId, command.userId());
+        List<? extends MediaResult> mediaResult = prepareUploadService.prepareUpload(media, postId, command.userId());
 
         return PostInitResult.builder()
                 .id(postId)

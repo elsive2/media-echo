@@ -1,4 +1,6 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
-public record UserId(Long id) {
+import java.util.UUID;
+
+public record UserId(UUID id) {
 }

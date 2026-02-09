@@ -11,7 +11,7 @@ public record PostCommitCommand(
         @NotNull Long id,
         @NotNull String title,
         @NotNull String description,
-        @NotNull Set<String> tags,
+        @NotNull Set<UUID> tags,
         @NotNull List<MediaDto> media,
         @NotNull UUID userId
 ) {

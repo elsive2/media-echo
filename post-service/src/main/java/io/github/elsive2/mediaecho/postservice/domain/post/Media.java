@@ -5,7 +5,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
-public record MediaId(
+public record Media(
         @NotNull UUID id,
         @NotNull PostId postId,
         @NotNull Long size

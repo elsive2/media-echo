@@ -26,7 +26,7 @@ public class PostRepositoryImpl implements PostRepository {
                 .id(aggregate.id().id())
                 .title(aggregate.title())
                 .description(aggregate.description())
-                .images(aggregate.images().stream().map(MediaId::id).collect(Collectors.toSet()))
+                .images(aggregate.images().stream().map(Media::id).collect(Collectors.toSet()))
                 .tags(aggregate.tags().stream().map(TagId::id).collect(Collectors.toSet()))
                 .userId(aggregate.userId().id())
                 .build();
@@ -34,11 +34,13 @@ public class PostRepositoryImpl implements PostRepository {
 
     @NotNull
     private Post toAggregate(@NotNull final PostEntity entity) {
+        PostId postId = new PostId(entity.getId());
+
         return Post.builder()
-                .id(new PostId(entity.getId()))
+                .id(postId)
                 .title(entity.getTitle())
                 .description(entity.getDescription())
-                .images(entity.getImages().stream().map(MediaId::new).collect(Collectors.toSet()))
+                .images(entity.getImages().stream().map(mediaId -> new Media(mediaId, postId, 0L)).collect(Collectors.toSet()))
                 .tags(entity.getTags().stream().map(TagId::new).collect(Collectors.toSet()))
                 .userId(new UserId(entity.getUserId()))
                 .build();
