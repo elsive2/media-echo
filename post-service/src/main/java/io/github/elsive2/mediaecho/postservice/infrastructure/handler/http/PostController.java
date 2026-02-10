@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.postservice.infrastructure.http;
+package io.github.elsive2.mediaecho.postservice.infrastructure.handler.http;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostInitCommand;
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;

@@ -6,11 +6,13 @@ import io.github.elsive2.mediaecho.postservice.application.result.PreSignMultipa
 import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import io.github.elsive2.mediaecho.postservice.domain.post.PostId;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.result.MinioMediaResult;
+import io.github.elsive2.mediaecho.postservice.infrastructure.enums.UploadSessionState;
 import io.github.elsive2.mediaecho.postservice.infrastructure.exception.UploadSessionNotFoundException;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.entity.UploadSession;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.repository.UploadSessionRepository;
 import io.minio.messages.Part;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
@@ -20,6 +22,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public final class MinioPrepareUploadService implements PrepareUploadService {
@@ -32,46 +35,65 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
             @NotNull Long postId,
             @NotNull UUID userId
     ) {
-        List<CompletableFuture<PreSignMultipartUploadResult>> preSignUploadFutures = new ArrayList<>();
-        for (Media mediaEl : media) {
-            preSignUploadFutures.add(minioService.preSignMultipartUpload(
-                    mediaEl.generateMediaPath(), mediaEl.size()
-            ));
-        }
-
-        List<UploadSession.UploadSessionMedia> uploadMediaEntity = new ArrayList<>();
-        List<MinioMediaResult> minioMediaResults = preSignUploadFutures.stream()
-                .map(CompletableFuture::join)
-                .map(res -> {
-                    uploadMediaEntity.add(
-                            new UploadSession.UploadSessionMedia(res.mediaId(), res.uploadId())
-                    );
-
-                    return new MinioMediaResult(
-                            res.mediaId(),
-                            res.parts().stream().map(partDto ->
-                                    new MinioMediaResult.PartResult(
-                                            partDto.uploadUrl(),
-                                            partDto.part()
-                                    )
-                            ).toList()
-                    );
-                }).toList();
-
-        UploadSession uploadSession = new UploadSession(
-                new UploadSession.UploadSessionId(
-                        postId, userId
-                ),
-                uploadMediaEntity
+        UploadSession.UploadSessionId uploadSessionId = new UploadSession.UploadSessionId(
+                postId, userId
         );
 
+        UploadSession uploadSession;
+        Optional<UploadSession> uploadSessionOpt = uploadSessionRepository.findById(uploadSessionId);
+        if (uploadSessionOpt.isPresent()
+                && UploadSessionState.getRetryableStates().contains(uploadSessionOpt.get().getState())) {
+            uploadSession = uploadSessionOpt.get();
+        } else {
+            uploadSession = new UploadSession(
+                    uploadSessionId,
+                    List.of(),
+                    UploadSessionState.CREATED
+            );
+        }
         uploadSessionRepository.save(uploadSession);
 
-        return minioMediaResults;
+        try {
+            List<CompletableFuture<PreSignMultipartUploadResult>> preSignUploadFutures = new ArrayList<>();
+            for (Media mediaEl : media) {
+                preSignUploadFutures.add(minioService.preSignMultipartUpload(
+                        mediaEl.generateMediaPath(), mediaEl.size()
+                ));
+            }
+
+            List<UploadSession.UploadSessionMedia> uploadMediaEntity = new ArrayList<>();
+            List<MinioMediaResult> minioMediaResults = preSignUploadFutures.stream()
+                    .map(CompletableFuture::join)
+                    .map(res -> {
+                        uploadMediaEntity.add(
+                                new UploadSession.UploadSessionMedia(res.mediaId(), res.uploadId())
+                        );
+
+                        return new MinioMediaResult(
+                                res.mediaId(),
+                                res.parts().stream().map(partDto ->
+                                        new MinioMediaResult.PartResult(
+                                                partDto.uploadUrl(),
+                                                partDto.part()
+                                        )
+                                ).toList()
+                        );
+                    }).toList();
+
+            uploadSession.setMedia(uploadMediaEntity);
+            uploadSession.setState(UploadSessionState.PRESIGNED);
+
+            return minioMediaResults;
+        } catch (Exception e) {
+            uploadSession.setState(UploadSessionState.ABORTED);
+            throw e;
+        } finally {
+            uploadSessionRepository.save(uploadSession);
+        }
     }
 
     @Override
-    public Set<String> completeUpload(
+    public @NonNull Set<String> completeUpload(
             @NonNull Long postId,
             @NotNull UUID userId,
             @NonNull List<PostCommitCommand.MediaDto> media

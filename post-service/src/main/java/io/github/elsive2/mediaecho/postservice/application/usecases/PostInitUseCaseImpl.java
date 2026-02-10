@@ -22,6 +22,8 @@ public final class PostInitUseCaseImpl implements PostInitUseCase {
     @NotNull
     @Override
     public PostInitResult handle(@NotNull final PostInitCommand command) {
+        // TODO: API-first & Map struct
+
         long postId = idGenerator.generateId();
 
         Post.initPost(command.media().size());
