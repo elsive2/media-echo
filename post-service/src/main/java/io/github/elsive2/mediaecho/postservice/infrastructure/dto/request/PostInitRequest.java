@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record PostInitRequest(
-        @Valid List<MediaDto> media,
+        @NotNull @Valid List<@NotNull MediaDto> media,
         @NotNull UUID clientRequestId
 ) {
     public record MediaDto(

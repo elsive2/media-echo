@@ -1,12 +1,15 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity;
 
+import io.github.elsive2.mediaecho.postservice.domain.post.PostStatus;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.cassandra.core.mapping.PrimaryKey;
 import org.springframework.data.cassandra.core.mapping.Table;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @Builder
@@ -22,4 +25,5 @@ public class PostEntity {
     @Builder.Default
     private final Set<UUID> images = new HashSet<>();
     private final UUID userId;
+    private final PostStatus status;
 }

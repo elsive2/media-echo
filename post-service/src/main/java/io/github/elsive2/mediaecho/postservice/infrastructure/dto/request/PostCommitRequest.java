@@ -15,7 +15,7 @@ public record PostCommitRequest(
         @NotNull @Length(min = 2, max = 255) String title,
         @NotNull @Length(min = 2) String description,
         @Valid Set<@org.hibernate.validator.constraints.UUID UUID> tags,
-        @Valid List<MediaDto> media
+        @NotNull @Valid List<@NotNull MediaDto> media
 ) {
     public record MediaDto(
             @NotNull UUID mediaId,

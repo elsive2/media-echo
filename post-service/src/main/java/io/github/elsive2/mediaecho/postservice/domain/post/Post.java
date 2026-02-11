@@ -4,15 +4,14 @@ import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.AggregateRoot;
 import lombok.*;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @ToString
 @EqualsAndHashCode(callSuper = false)
-@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder(access = AccessLevel.PRIVATE)
+@RequiredArgsConstructor
 @Getter
 public final class Post extends AggregateRoot {
     private final PostId id;
@@ -21,7 +20,7 @@ public final class Post extends AggregateRoot {
     private final Set<TagId> tags;
     private final Set<Media> images;
     private final UserId userId;
-    private final Status status;
+    private final PostStatus status;
 
     public static final int MAX_MEDIA_SIZE = 20;
     public static final int MAX_TAGS_COUNT = 50;
@@ -37,7 +36,7 @@ public final class Post extends AggregateRoot {
             @NotNull String title,
             @NotNull String description,
             @NotNull Set<UUID> tags,
-            @NotNull List<UUID> media,
+            @NotNull Set<UUID> media,
             @NotNull UUID userId
     ) {
         PostId postId = new PostId(id);
@@ -53,7 +52,7 @@ public final class Post extends AggregateRoot {
                 .tags(tags.stream().map(TagId::new).collect(Collectors.toSet()))
                 .images(media.stream().map(mediaId -> Media.of(mediaId, postId)).collect(Collectors.toSet()))
                 .userId(new UserId(userId))
-                .status(Status.PUBLISHED)
+                .status(PostStatus.PUBLISHED)
                 .build();
 
         post.addEvent(new PostCreatedEvent(post));

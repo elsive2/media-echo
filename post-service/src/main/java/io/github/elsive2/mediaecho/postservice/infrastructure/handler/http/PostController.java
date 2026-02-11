@@ -2,7 +2,6 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.handler.http;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostCommitCommand;
 import io.github.elsive2.mediaecho.postservice.application.command.PostInitCommand;
-import io.github.elsive2.mediaecho.postservice.application.dto.PartDto;
 import io.github.elsive2.mediaecho.postservice.application.result.PostCreatedResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUseCase;
@@ -31,7 +30,7 @@ public class PostController {
     private final PostCommitUseCase postCommitUseCase;
     private final IdempotencyExecutor idempotencyExecutor;
 
-    @PostMapping("init")
+    @PostMapping("/init")
     public PostInitResult init(@Valid @RequestBody final PostInitRequest request) {
         String idempKey = getIdempKey(request.clientRequestId(), "post_init");
 

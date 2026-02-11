@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -23,26 +24,30 @@ public class PostRepositoryImpl implements PostRepository {
     @NotNull
     private PostEntity toEntity(@NotNull final Post aggregate) {
         return PostEntity.builder()
-                .id(aggregate.id().id())
-                .title(aggregate.title())
-                .description(aggregate.description())
-                .images(aggregate.images().stream().map(Media::id).collect(Collectors.toSet()))
-                .tags(aggregate.tags().stream().map(TagId::id).collect(Collectors.toSet()))
-                .userId(aggregate.userId().id())
+                .id(aggregate.getId().id())
+                .title(aggregate.getTitle())
+                .description(aggregate.getDescription())
+                .images(aggregate.getImages().stream().map(Media::id).collect(Collectors.toSet()))
+                .tags(aggregate.getTags().stream().map(TagId::id).collect(Collectors.toSet()))
+                .userId(aggregate.getUserId().id())
+                .status(aggregate.getStatus())
                 .build();
     }
 
     @NotNull
     private Post toAggregate(@NotNull final PostEntity entity) {
         PostId postId = new PostId(entity.getId());
+        Set<Media> media = entity.getImages().stream().map(mediaId -> Media.of(mediaId, postId)).collect(Collectors.toSet());
+        Set<TagId> tags = entity.getTags().stream().map(TagId::new).collect(Collectors.toSet());
 
-        return Post.builder()
-                .id(postId)
-                .title(entity.getTitle())
-                .description(entity.getDescription())
-                .images(entity.getImages().stream().map(mediaId -> new Media(mediaId, postId, 0L)).collect(Collectors.toSet()))
-                .tags(entity.getTags().stream().map(TagId::new).collect(Collectors.toSet()))
-                .userId(new UserId(entity.getUserId()))
-                .build();
+        return new Post(
+                postId,
+                entity.getTitle(),
+                entity.getDescription(),
+                tags,
+                media,
+                new UserId(entity.getUserId()),
+                entity.getStatus()
+        );
     }
 }
