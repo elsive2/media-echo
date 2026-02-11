@@ -10,10 +10,11 @@ import java.util.Set;
 import java.util.UUID;
 
 public record PostCommitRequest(
+        @NotNull UUID clientRequestId,
         @NotNull @Positive Long id,
         @NotNull @Length(min = 2, max = 255) String title,
         @NotNull @Length(min = 2) String description,
-        @Valid Set<@Length(min = 2, max = 255) String> tags,
+        @Valid Set<@org.hibernate.validator.constraints.UUID UUID> tags,
         @Valid List<MediaDto> media
 ) {
     public record MediaDto(

@@ -17,7 +17,7 @@ public record PostCreatedResult(
         @NotNull Set<String> tags
 ) {
     @NotNull
-    public static PostCreatedResult ofPostAggregate(@NotNull final Post post, @NotNull Set<String> urls) {
+    public static PostCreatedResult ofAggregate(@NotNull final Post post, @NotNull Set<String> urls) {
         return PostCreatedResult.builder()
                 .id(post.id().id())
                 .title(post.title())

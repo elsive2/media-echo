@@ -1,8 +1,9 @@
 package io.github.elsive2.mediaecho.postservice.application.command;
 
+import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostInitRequest;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,4 +18,17 @@ public record PostInitCommand(
             String type,
             long size
     ) {  }
+
+    @NotNull
+    public static PostInitCommand fromRequest(@NotNull final PostInitRequest request, @NotNull final UUID userId) {
+        return PostInitCommand.builder()
+                .clientRequestId(request.clientRequestId())
+                .media(
+                        request.media().stream().map(mediaDto ->
+                                new PostInitCommand.MediaDto(mediaDto.type(), mediaDto.size())
+                        ).toList()
+                )
+                .userId(userId)
+                .build();
+    }
 }

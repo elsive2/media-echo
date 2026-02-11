@@ -34,7 +34,7 @@ public final class PostCommitUseCaseImpl implements PostCommitUseCase {
 
             postRepository.save(post);
 
-            PostCreatedResult result = PostCreatedResult.ofPostAggregate(post, urls);
+            PostCreatedResult result = PostCreatedResult.ofAggregate(post, urls);
 
             post.pullEvents().forEach(eventBus::publish);
 
