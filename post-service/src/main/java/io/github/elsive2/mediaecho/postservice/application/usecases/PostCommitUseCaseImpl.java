@@ -20,17 +20,22 @@ public final class PostCommitUseCaseImpl implements PostCommitUseCase {
     public PostCreatedResult commit(@NotNull final PostCommitCommand command) {
         Set<String> urls = prepareUploadService.completeUpload(command.id(), command.userId(), command.media());
 
-        Post post = Post.create(
-                command.id(),
-                command.title(),
-                command.description(),
-                command.tags(),
-                command.media().stream().map(PostCommitCommand.MediaDto::mediaId).toList(),
-                command.userId()
-        );
+        try {
+            Post post = Post.create(
+                    command.id(),
+                    command.title(),
+                    command.description(),
+                    command.tags(),
+                    command.media().stream().map(PostCommitCommand.MediaDto::mediaId).toList(),
+                    command.userId()
+            );
 
-        postRepository.save(post);
+            postRepository.save(post);
 
-        return PostCreatedResult.ofPostAggregate(post, urls);
+            return PostCreatedResult.ofPostAggregate(post, urls);
+        } catch (Exception e) {
+            prepareUploadService.compensateUpload(command.id(), command.userId());
+            throw e;
+        }
     }
 }

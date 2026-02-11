@@ -13,7 +13,6 @@ public record PostInitCommand(
         @NotNull UUID clientRequestId,
         @NotNull UUID userId
 ) {
-    // todo: Handle when empty
     public record MediaDto(
             String type,
             long size

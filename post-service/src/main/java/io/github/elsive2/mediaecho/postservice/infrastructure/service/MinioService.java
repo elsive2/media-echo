@@ -2,10 +2,8 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.service;
 
 import com.google.common.collect.ImmutableMultimap;
 import io.github.elsive2.mediaecho.postservice.application.result.PreSignMultipartUploadResult;
-import io.minio.GetPresignedObjectUrlArgs;
-import io.minio.MinioAsyncClient;
-import io.minio.MinioClient;
-import io.minio.ObjectWriteResponse;
+import io.minio.*;
+import io.minio.errors.ErrorResponseException;
 import io.minio.http.Method;
 import io.minio.messages.Part;
 import lombok.RequiredArgsConstructor;
@@ -104,4 +102,29 @@ public class MinioService {
                 bucket, region, objectKey, uploadUrl, parts, EMPTY_MAP, EMPTY_MAP
         );
     }
+
+    @SneakyThrows
+    public void removeObject(@NotNull String objectKey) {
+        try {
+            minioClient.removeObject(
+                    RemoveObjectArgs.builder()
+                            .bucket(bucket)
+                            .object(objectKey)
+                            .build()
+            );
+        } catch (ErrorResponseException e) {
+            // Object already deleted → idempotent success
+            if ("NoSuchKey".equals(e.errorResponse().code())) {
+                return;
+            }
+            throw e;
+        } catch (Exception e) {
+            // Infra failure: log + propagate (optional)
+            throw new IllegalStateException(
+                    "Failed to remove object " + objectKey,
+                    e
+            );
+        }
+    }
+
 }

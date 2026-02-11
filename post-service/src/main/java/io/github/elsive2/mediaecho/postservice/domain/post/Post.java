@@ -45,7 +45,7 @@ public record Post(
             throw new MaxTagsCountExceededException(tags.size(), MAX_TAGS_COUNT);
         }
 
-        return new Post(
+        Post post = new Post(
                 postId,
                 title,
                 description,
@@ -54,6 +54,10 @@ public record Post(
                 new UserId(userId),
                 Status.PUBLISHED
         );
+
+        events.add(new PostCreatedEvent(post));
+
+        return post;
     }
 
     public static List<DomainEvent> pullEvents() {
