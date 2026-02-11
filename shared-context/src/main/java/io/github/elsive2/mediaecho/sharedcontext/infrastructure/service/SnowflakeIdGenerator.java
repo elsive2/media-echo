@@ -1,12 +1,13 @@
-package io.github.elsive2.mediaecho.sharedcontext.service;
+package io.github.elsive2.mediaecho.sharedcontext.infrastructure.service;
 
+import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Component
-public class SnowflakeIdGenerator {
+public final class SnowflakeIdGenerator implements IdGenerator {
     private static final long EPOCH = 1704067200000L; // Company's epoch = Monday, January 1, 2024 12:00:00 AM
     private static final long DATACENTER_ID_BITS = 5L;
     private static final long MACHINE_ID_BITS = 5L;

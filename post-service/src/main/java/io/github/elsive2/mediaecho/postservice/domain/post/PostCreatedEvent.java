@@ -1,7 +1,8 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
-import io.github.elsive2.mediaecho.sharedcontext.dto.DomainEvent;
+import io.github.elsive2.mediaecho.sharedcontext.domain.event.DomainEvent;
+import org.jetbrains.annotations.NotNull;
 
 public record PostCreatedEvent(
-        Post post
+        @NotNull Post post
 ) implements DomainEvent { }

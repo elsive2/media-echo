@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.sharedcontext.exception;
+package io.github.elsive2.mediaecho.sharedcontext.domain.exception;
 
 import java.util.Map;
 

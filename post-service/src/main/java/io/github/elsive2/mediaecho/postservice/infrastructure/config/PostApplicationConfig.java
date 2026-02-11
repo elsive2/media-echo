@@ -1,6 +1,6 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.config;
 
-import io.github.elsive2.mediaecho.postservice.application.ports.IdGenerator;
+import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUseCase;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUseCaseImpl;

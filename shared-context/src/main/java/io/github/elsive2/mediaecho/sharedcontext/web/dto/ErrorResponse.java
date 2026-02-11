@@ -1,7 +1,7 @@
-package io.github.elsive2.mediaecho.sharedcontext.dto;
+package io.github.elsive2.mediaecho.sharedcontext.web.dto;
 
 
-import io.github.elsive2.mediaecho.sharedcontext.exception.DomainException;
+import io.github.elsive2.mediaecho.sharedcontext.domain.exception.DomainException;
 import org.slf4j.MDC;
 
 import java.util.Map;

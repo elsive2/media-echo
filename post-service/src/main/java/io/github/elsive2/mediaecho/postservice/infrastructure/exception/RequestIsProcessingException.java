@@ -1,6 +1,6 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.exception;
 
-import io.github.elsive2.mediaecho.sharedcontext.exception.SystemException;
+import io.github.elsive2.mediaecho.sharedcontext.domain.exception.SystemException;
 
 import java.util.Map;
 

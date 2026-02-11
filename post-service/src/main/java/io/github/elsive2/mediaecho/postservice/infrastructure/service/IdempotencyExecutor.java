@@ -1,12 +1,8 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.service;
 
 import io.github.elsive2.mediaecho.postservice.infrastructure.exception.RequestIsProcessingException;
-import io.github.elsive2.mediaecho.sharedcontext.exception.ClientException;
-import io.github.elsive2.mediaecho.sharedcontext.exception.SystemException;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
-import org.apache.kafka.shaded.com.google.protobuf.ServiceException;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;

@@ -1,7 +1,7 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.exception;
 
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.entity.UploadSession;
-import io.github.elsive2.mediaecho.sharedcontext.exception.ClientException;
+import io.github.elsive2.mediaecho.sharedcontext.domain.exception.ClientException;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;

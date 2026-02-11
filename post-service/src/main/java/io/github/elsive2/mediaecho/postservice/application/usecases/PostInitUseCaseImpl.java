@@ -1,7 +1,7 @@
 package io.github.elsive2.mediaecho.postservice.application.usecases;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostInitCommand;
-import io.github.elsive2.mediaecho.postservice.application.ports.IdGenerator;
+import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.result.MediaResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;
@@ -24,7 +24,7 @@ public final class PostInitUseCaseImpl implements PostInitUseCase {
     public PostInitResult handle(@NotNull final PostInitCommand command) {
         long postId = idGenerator.generateId();
 
-        Post.initPost(command.media().size());
+        Post.validateInitPost(command.media().size());
 
         List<Media> media = command.media().stream().map(mediaDto ->
             new Media(UUID.randomUUID(), new PostId(postId), mediaDto.size())
