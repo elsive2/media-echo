@@ -8,7 +8,7 @@ import java.util.UUID;
 public record PreSignMultipartUploadResult (
         @NotNull String uploadId,
         @NotNull List<PartDto> parts,
-        @NotNull UUID mediaId
+        @NotNull String mediaId
 ) {
     public record PartDto(
             @NotNull String uploadUrl,

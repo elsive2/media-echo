@@ -87,7 +87,7 @@ public class MinioService {
                         }
                     })
                     .toList();
-            return new PreSignMultipartUploadResult(uploadId, parts, UUID.fromString(objectKey));
+            return new PreSignMultipartUploadResult(uploadId, parts, objectKey);
         });
     }
 

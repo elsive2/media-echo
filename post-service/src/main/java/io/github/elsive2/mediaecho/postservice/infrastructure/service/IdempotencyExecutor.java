@@ -54,7 +54,7 @@ public class IdempotencyExecutor {
             T res = func.call();
 
             redisTemplate.opsForValue().set(
-                    idempKey,
+                    resKey,
                     objectMapper.writeValueAsString(res),
                     ttl,
                     TimeUnit.SECONDS

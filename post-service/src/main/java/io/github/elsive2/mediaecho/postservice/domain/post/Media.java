@@ -14,4 +14,23 @@ public record Media(
     public String generateMediaPath() {
         return "%s/%s".formatted(String.valueOf(postId.id()), id.toString());
     }
+
+    @NotNull
+    public static Media of(@NotNull UUID id, @NotNull PostId postId) {
+        return new Media(
+                id,
+                postId,
+                0L
+        );
+    }
+
+    @NotNull
+    public static Media fromKey(@NotNull String s) {
+        String[] split = s.split("/");
+
+        return of(
+                UUID.fromString(split[0]),
+                new PostId(Long.parseLong(split[1]))
+        );
+    }
 }

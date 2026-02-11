@@ -25,7 +25,7 @@ public record Post(
     public static final int MAX_TAGS_COUNT = 50;
 
     public static void initPost(final int mediaSize) {
-        if (mediaSize < MAX_MEDIA_SIZE) {
+        if (mediaSize > MAX_MEDIA_SIZE) {
             throw new MaxMediaSizeExceededException(mediaSize, MAX_MEDIA_SIZE);
         }
 
@@ -50,7 +50,7 @@ public record Post(
                 title,
                 description,
                 tags.stream().map(TagId::new).collect(Collectors.toSet()),
-                media.stream().map(mediaId -> new Media(mediaId, postId, 0L)).collect(Collectors.toSet()),
+                media.stream().map(mediaId -> Media.of(mediaId, postId)).collect(Collectors.toSet()),
                 new UserId(userId),
                 Status.PUBLISHED
         );

@@ -66,12 +66,13 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
             List<MinioMediaResult> minioMediaResults = preSignUploadFutures.stream()
                     .map(CompletableFuture::join)
                     .map(res -> {
+                        UUID mediaId = Media.fromKey(res.mediaId()).id();
                         uploadMediaEntity.add(
-                                new UploadSession.UploadSessionMedia(res.mediaId(), res.uploadId())
+                                new UploadSession.UploadSessionMedia(mediaId, res.uploadId())
                         );
 
                         return new MinioMediaResult(
-                                res.mediaId(),
+                                mediaId,
                                 res.parts().stream().map(partDto ->
                                         new MinioMediaResult.PartResult(
                                                 partDto.uploadUrl(),
@@ -135,13 +136,14 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
                         objectKey,
                         parts,
                         uploadIds.getFirst()
-                );
-                imageUrls.add(objectKey);
+                ).thenAccept(res -> {
+                    imageUrls.add(objectKey);
+                    uploadSession.setState(UploadSessionState.FINALIZED);
+                });
             }
-            uploadSession.setState(UploadSessionState.FINALIZED);
             return imageUrls;
         } catch (Exception e) {
-            uploadSession.setState(UploadSessionState.INIT_ABORTED);
+            uploadSession.setState(UploadSessionState.COMMIT_ABORTED);
             throw e;
         } finally {
             uploadSessionRepository.save(uploadSession);
