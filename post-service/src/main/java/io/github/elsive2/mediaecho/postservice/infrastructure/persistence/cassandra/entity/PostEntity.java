@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.cassandra.core.mapping.PrimaryKey;
 import org.springframework.data.cassandra.core.mapping.Table;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -14,7 +15,7 @@ import java.util.UUID;
 @Getter
 @Builder
 @RequiredArgsConstructor
-@Table
+@Table("post")
 public class PostEntity {
     @PrimaryKey
     private final Long id;
@@ -26,4 +27,6 @@ public class PostEntity {
     private final Set<UUID> images = new HashSet<>();
     private final UUID userId;
     private final PostStatus status;
+    private final Instant createdAt;
+    private final Boolean createdEventPublished;
 }

@@ -5,17 +5,16 @@ import io.github.elsive2.mediaecho.postservice.application.ports.PostRepository;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.result.PostCreatedResult;
 import io.github.elsive2.mediaecho.postservice.domain.post.Post;
-import io.github.elsive2.mediaecho.sharedcontext.application.ports.EventBus;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public final class PostCommitUseCaseImpl implements PostCommitUseCase {
     private final PrepareUploadService prepareUploadService;
     private final PostRepository postRepository;
-    private final EventBus eventBus;
 
     @Override
     @NotNull
@@ -28,17 +27,13 @@ public final class PostCommitUseCaseImpl implements PostCommitUseCase {
                     command.title(),
                     command.description(),
                     command.tags(),
-                    command.media().stream().map(PostCommitCommand.MediaDto::mediaId).toList(),
+                    command.media().stream().map(PostCommitCommand.MediaDto::mediaId).collect(Collectors.toSet()),
                     command.userId()
             );
 
             postRepository.save(post);
 
-            PostCreatedResult result = PostCreatedResult.ofAggregate(post, urls);
-
-            post.pullEvents().forEach(eventBus::publish);
-
-            return result;
+            return PostCreatedResult.ofAggregate(post, urls);
         } catch (Exception e) {
             prepareUploadService.compensateUpload(command.id(), command.userId());
             throw e;
