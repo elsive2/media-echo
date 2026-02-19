@@ -8,6 +8,7 @@ import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUs
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCase;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostCommitRequest;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostInitRequest;
+import io.github.elsive2.mediaecho.postservice.infrastructure.result.CachedPostInitResult;
 import io.github.elsive2.mediaecho.postservice.infrastructure.service.IdempotencyExecutor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,13 +32,15 @@ public class PostController {
     private final IdempotencyExecutor idempotencyExecutor;
 
     @PostMapping("/init")
-    public PostInitResult init(@Valid @RequestBody final PostInitRequest request) {
+    public CachedPostInitResult init(@Valid @RequestBody final PostInitRequest request) {
         String idempKey = getIdempKey(request.clientRequestId(), "post_init");
 
         PostInitCommand command = PostInitCommand.fromRequest(request, USER_ID);
-        return idempotencyExecutor.execute(() ->
-            postInitUseCase.handle(command), idempKey, PostInitResult.class
-        );
+        return idempotencyExecutor.execute(() -> {
+            PostInitResult res = postInitUseCase.handle(command);
+            // Trade-off for media result abstraction (couldn't deserialize from redis)
+            return CachedPostInitResult.ofRes(res);
+        }, idempKey, CachedPostInitResult.class);
     }
 
     @PostMapping("/commit")

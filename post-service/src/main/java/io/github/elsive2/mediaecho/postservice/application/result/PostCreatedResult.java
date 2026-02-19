@@ -19,11 +19,11 @@ public record PostCreatedResult(
     @NotNull
     public static PostCreatedResult ofAggregate(@NotNull final Post post, @NotNull Set<String> urls) {
         return PostCreatedResult.builder()
-                .id(post.id().id())
-                .title(post.title())
-                .description(post.description())
+                .id(post.getId().id())
+                .title(post.getTitle())
+                .description(post.getDescription())
                 .imageUrls(urls)
-                .tags(post.tags().stream().map(TagId::toString).collect(Collectors.toSet())) // TODO: Tag mapping
+                .tags(post.getTags().stream().map(TagId::toString).collect(Collectors.toSet())) // TODO: Tag mapping
                 .build();
     }
 }

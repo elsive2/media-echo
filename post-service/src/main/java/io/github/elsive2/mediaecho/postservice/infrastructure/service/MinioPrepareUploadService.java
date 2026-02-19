@@ -41,16 +41,12 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
         );
 
         UploadSession uploadSession;
-        Optional<UploadSession> uploadSessionOpt = uploadSessionRepository.findById(uploadSessionId);
+        Optional<UploadSession> uploadSessionOpt = uploadSessionRepository.findById(uploadSessionId.generateKey());
         if (uploadSessionOpt.isPresent()
                 && UploadSessionState.getInitRetryableStates().contains(uploadSessionOpt.get().getState())) {
             uploadSession = uploadSessionOpt.get();
         } else {
-            uploadSession = new UploadSession(
-                    uploadSessionId,
-                    List.of(),
-                    UploadSessionState.CREATED
-            );
+            uploadSession = UploadSession.of(uploadSessionId);
         }
         uploadSessionRepository.save(uploadSession);
 
@@ -101,7 +97,7 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
             @NonNull List<PostCommitCommand.MediaDto> media
     ) {
         var uploadSessionId = new UploadSession.UploadSessionId(postId, userId);
-        UploadSession uploadSession = uploadSessionRepository.findById(uploadSessionId)
+        UploadSession uploadSession = uploadSessionRepository.findById(uploadSessionId.generateKey())
                 .orElseThrow(() -> new UploadSessionNotFoundException(uploadSessionId));
 
         if (!UploadSessionState.getCommitRetryableStates().contains(uploadSession.getState())) {
@@ -158,7 +154,7 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
         var uploadSessionId = new UploadSession.UploadSessionId(postId, userId);
 
         Optional<UploadSession> uploadSessionOpt = uploadSessionRepository
-                .findById(uploadSessionId);
+                .findById(uploadSessionId.generateKey());
 
         if (uploadSessionOpt.isEmpty()) {
             return;

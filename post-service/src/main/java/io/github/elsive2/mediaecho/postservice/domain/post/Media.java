@@ -29,8 +29,8 @@ public record Media(
         String[] split = s.split("/");
 
         return of(
-                UUID.fromString(split[0]),
-                new PostId(Long.parseLong(split[1]))
+                UUID.fromString(split[1]),
+                new PostId(Long.parseLong(split[0]))
         );
     }
 }

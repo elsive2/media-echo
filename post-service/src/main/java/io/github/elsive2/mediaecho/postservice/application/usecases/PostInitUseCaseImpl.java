@@ -1,13 +1,13 @@
 package io.github.elsive2.mediaecho.postservice.application.usecases;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostInitCommand;
-import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.result.MediaResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PostInitResult;
 import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import io.github.elsive2.mediaecho.postservice.domain.post.Post;
 import io.github.elsive2.mediaecho.postservice.domain.post.PostId;
+import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,6 +22,7 @@ public final class PostInitUseCaseImpl implements PostInitUseCase {
     @NotNull
     @Override
     public PostInitResult handle(@NotNull final PostInitCommand command) {
+        // TODO: Cache strategies
         long postId = idGenerator.generateId();
 
         Post.validateInitPost(command.media().size());

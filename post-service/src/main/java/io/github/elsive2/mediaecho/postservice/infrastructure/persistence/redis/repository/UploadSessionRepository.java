@@ -3,5 +3,5 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.entity.UploadSession;
 import org.springframework.data.repository.CrudRepository;
 
-public interface UploadSessionRepository extends CrudRepository<UploadSession, UploadSession.UploadSessionId> {
+public interface UploadSessionRepository extends CrudRepository<UploadSession, String> {
 }
