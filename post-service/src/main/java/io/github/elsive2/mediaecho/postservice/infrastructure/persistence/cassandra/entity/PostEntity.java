@@ -24,7 +24,7 @@ public class PostEntity {
     @Builder.Default
     private final Set<UUID> tags = new HashSet<>();
     @Builder.Default
-    private final Set<UUID> images = new HashSet<>();
+    private final Set<String> images = new HashSet<>();
     private final UUID userId;
     private final PostStatus status;
     private final Instant createdAt;

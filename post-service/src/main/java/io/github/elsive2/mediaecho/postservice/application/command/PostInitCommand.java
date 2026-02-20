@@ -15,7 +15,7 @@ public record PostInitCommand(
         @NotNull UUID userId
 ) {
     public record MediaDto(
-            String type,
+            @NotNull String extension,
             long size
     ) {  }
 
@@ -25,7 +25,7 @@ public record PostInitCommand(
                 .clientRequestId(request.clientRequestId())
                 .media(
                         request.media().stream().map(mediaDto ->
-                                new PostInitCommand.MediaDto(mediaDto.type(), mediaDto.size())
+                                new PostInitCommand.MediaDto(mediaDto.extension(), mediaDto.size())
                         ).toList()
                 )
                 .userId(userId)

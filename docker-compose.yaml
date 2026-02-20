@@ -33,8 +33,6 @@ services:
       MINIO_ROOT_USER: abcd
       MINIO_ROOT_PASSWORD: abcd2345
       MINIO_DEFAULT_BUCKETS: posts
-    volumes:
-      - minio_data:/data
     ports:
       - "9000:9000"
       - "9001:9001"
@@ -94,8 +92,6 @@ services:
 #      - nexus-data:/nexus-data
 volumes:
   cassandra-node-1:
-  minio_data:
-    driver: local
   nexus-data:
   kafka_data:
 

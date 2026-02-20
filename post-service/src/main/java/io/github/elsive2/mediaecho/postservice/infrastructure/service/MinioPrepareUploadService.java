@@ -2,6 +2,7 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.service;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostCommitCommand;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
+import io.github.elsive2.mediaecho.postservice.application.result.CompleteUploadResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PreSignMultipartUploadResult;
 import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import io.github.elsive2.mediaecho.postservice.domain.post.PostId;
@@ -13,14 +14,16 @@ import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis.repository.UploadSessionRepository;
 import io.minio.messages.Part;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -62,13 +65,13 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
             List<MinioMediaResult> minioMediaResults = preSignUploadFutures.stream()
                     .map(CompletableFuture::join)
                     .map(res -> {
-                        UUID mediaId = Media.fromKey(res.mediaId()).id();
+                        Media mediaEl = Media.fromKey(res.mediaId());
                         uploadMediaEntity.add(
-                                new UploadSession.UploadSessionMedia(mediaId, res.uploadId())
+                                new UploadSession.UploadSessionMedia(mediaEl.id(), res.uploadId(), mediaEl.extension())
                         );
 
                         return new MinioMediaResult(
-                                mediaId,
+                                mediaEl.id(),
                                 res.parts().stream().map(partDto ->
                                         new MinioMediaResult.PartResult(
                                                 partDto.uploadUrl(),
@@ -90,8 +93,9 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
         }
     }
 
+    @SneakyThrows
     @Override
-    public @NonNull Set<String> completeUpload(
+    public @NonNull Set<CompleteUploadResult> completeUpload(
             @NonNull Long postId,
             @NotNull UUID userId,
             @NonNull List<PostCommitCommand.MediaDto> media
@@ -106,38 +110,42 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
 
         uploadSession.setState(UploadSessionState.UPLOADING);
         try {
-            Map<UUID, List<String>> groupedUploadSession = uploadSession.getMedia().stream().collect(
-                    Collectors.groupingBy(
-                            UploadSession.UploadSessionMedia::id,
-                            Collectors.mapping(UploadSession.UploadSessionMedia::uploadId, Collectors.toList())
-                    )
-            );
+            Map<UUID, UploadSession.UploadSessionMedia> groupedUploadSessionMedia = uploadSession.getMedia().stream().collect(Collectors.toMap(
+                    UploadSession.UploadSessionMedia::id,
+                    Function.identity(),
+                    (v1, v2) -> v1
+            ));
 
-            Set<String> imageUrls = new HashSet<>();
+            Set<CompleteUploadResult> results = new HashSet<>();
             for (PostCommitCommand.MediaDto mediaEl : media) {
-                List<String> uploadIds = groupedUploadSession.get(mediaEl.mediaId());
+                UploadSession.UploadSessionMedia uploadSessionMedia = groupedUploadSessionMedia.get(mediaEl.mediaId());
 
-                if (CollectionUtils.isEmpty(uploadIds)) {
+                if (!StringUtils.hasText(uploadSessionMedia.uploadId())) {
                     continue;
                 }
 
-                Media postMedia = new Media(mediaEl.mediaId(), new PostId(postId), 0L);
                 Part[] parts = mediaEl.parts()
                         .stream()
                         .map(partDto -> new Part(partDto.partNum(), partDto.partId()))
                         .toArray(Part[]::new);
 
-                String objectKey = postMedia.generateMediaPath();
+                String objectKey = Media.generateMediaPath(new PostId(postId), mediaEl.mediaId(), uploadSessionMedia.extension());
                 minioService.completeMultipartUpload(
                         objectKey,
                         parts,
-                        uploadIds.getFirst()
+                        uploadSessionMedia.uploadId()
                 ).thenAccept(res -> {
-                    imageUrls.add(objectKey);
+                    results.add(
+                            new CompleteUploadResult(
+                                    mediaEl.mediaId(),
+                                    objectKey,
+                                    uploadSessionMedia.extension()
+                            )
+                    );
                     uploadSession.setState(UploadSessionState.FINALIZED);
-                });
+                }).get();
             }
-            return imageUrls;
+            return results;
         } catch (Exception e) {
             uploadSession.setState(UploadSessionState.COMMIT_ABORTED);
             throw e;
@@ -168,13 +176,7 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
 
         try {
             for (UploadSession.UploadSessionMedia media : uploadSession.getMedia()) {
-                Media postMedia = new Media(
-                        media.id(),
-                        new PostId(postId),
-                        0L
-                );
-
-                String objectKey = postMedia.generateMediaPath();
+                String objectKey = Media.generateMediaPath(new PostId(postId), media.id(), media.extension());
 
                 minioService.removeObject(objectKey);
             }

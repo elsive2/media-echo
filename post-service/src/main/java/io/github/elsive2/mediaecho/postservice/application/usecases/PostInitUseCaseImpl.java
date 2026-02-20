@@ -25,10 +25,14 @@ public final class PostInitUseCaseImpl implements PostInitUseCase {
         // TODO: Cache strategies
         long postId = idGenerator.generateId();
 
-        Post.validateInitPost(command.media().size());
+        List<String> extensions = command.media()
+                .stream()
+                .map(PostInitCommand.MediaDto::extension)
+                .toList();
+        Post.validateInitPost(command.media().size(), extensions);
 
         List<Media> media = command.media().stream().map(mediaDto ->
-            new Media(UUID.randomUUID(), new PostId(postId), mediaDto.size())
+                new Media(UUID.randomUUID(), new PostId(postId), mediaDto.size(), mediaDto.extension())
         ).toList();
 
         List<? extends MediaResult> mediaResult = prepareUploadService.prepareUpload(media, postId, command.userId());

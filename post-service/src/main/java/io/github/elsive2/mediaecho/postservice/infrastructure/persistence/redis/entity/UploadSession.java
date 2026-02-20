@@ -25,7 +25,8 @@ public class UploadSession {
 
     public record UploadSessionMedia(
             @NotNull UUID id,
-            @NotNull String uploadId
+            @NotNull String uploadId,
+            @NotNull String extension
     ) { }
 
     public record UploadSessionId(

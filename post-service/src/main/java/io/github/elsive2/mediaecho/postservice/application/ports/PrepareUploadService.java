@@ -1,6 +1,7 @@
 package io.github.elsive2.mediaecho.postservice.application.ports;
 
 import io.github.elsive2.mediaecho.postservice.application.command.PostCommitCommand;
+import io.github.elsive2.mediaecho.postservice.application.result.CompleteUploadResult;
 import io.github.elsive2.mediaecho.postservice.application.result.MediaResult;
 import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import org.jetbrains.annotations.NotNull;
@@ -18,8 +19,7 @@ public interface PrepareUploadService {
             @NotNull UUID userId
     );
 
-    @NotNull
-    Set<String> completeUpload(
+    @NonNull Set<CompleteUploadResult> completeUpload(
             @NotNull Long postId,
             @NotNull UUID userId,
             @NotNull List<PostCommitCommand.MediaDto> media

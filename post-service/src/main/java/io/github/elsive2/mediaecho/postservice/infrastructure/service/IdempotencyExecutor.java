@@ -20,7 +20,10 @@ public class IdempotencyExecutor {
     private final ObjectMapper objectMapper;
 
     @Value("${app.idemp.ttl}")
-    public long ttl;
+    private long ttl;
+
+    @Value("${app.idemp.cache:false}")
+    private boolean useCache;
 
 
     @SneakyThrows
@@ -30,6 +33,8 @@ public class IdempotencyExecutor {
             @NotNull String idempKey,
             @NotNull Class<T> responseType
     ) {
+        if (!useCache) return func.call();
+
         String resKey = "idemp:res:" + idempKey;
         String lockKey = "idemp:lock:" + idempKey;
 

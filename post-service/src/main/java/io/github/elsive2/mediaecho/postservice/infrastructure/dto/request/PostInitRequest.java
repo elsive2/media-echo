@@ -11,7 +11,7 @@ public record PostInitRequest(
         @NotNull UUID clientRequestId
 ) {
     public record MediaDto(
-            @NotNull String type,
+            @NotNull String extension,
             long size
     ) {  }
 }

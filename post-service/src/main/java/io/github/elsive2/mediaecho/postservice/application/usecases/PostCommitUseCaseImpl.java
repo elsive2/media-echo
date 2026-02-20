@@ -3,8 +3,11 @@ package io.github.elsive2.mediaecho.postservice.application.usecases;
 import io.github.elsive2.mediaecho.postservice.application.command.PostCommitCommand;
 import io.github.elsive2.mediaecho.postservice.application.ports.PostRepository;
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
+import io.github.elsive2.mediaecho.postservice.application.result.CompleteUploadResult;
 import io.github.elsive2.mediaecho.postservice.application.result.PostCreatedResult;
+import io.github.elsive2.mediaecho.postservice.domain.post.Media;
 import io.github.elsive2.mediaecho.postservice.domain.post.Post;
+import io.github.elsive2.mediaecho.postservice.domain.post.PostId;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,20 +22,25 @@ public final class PostCommitUseCaseImpl implements PostCommitUseCase {
     @Override
     @NotNull
     public PostCreatedResult commit(@NotNull final PostCommitCommand command) {
-        Set<String> urls = prepareUploadService.completeUpload(command.id(), command.userId(), command.media());
+        Set<CompleteUploadResult> uploadResults = prepareUploadService.completeUpload(command.id(), command.userId(), command.media());
 
         try {
+            Set<Media> media = uploadResults.stream().map(res ->
+                    Media.of(res.mediaId(), new PostId(command.id()), res.extension())
+            ).collect(Collectors.toSet());
+
             Post post = Post.create(
                     command.id(),
                     command.title(),
                     command.description(),
                     command.tags(),
-                    command.media().stream().map(PostCommitCommand.MediaDto::mediaId).collect(Collectors.toSet()),
+                    media,
                     command.userId()
             );
 
             postRepository.save(post);
 
+            Set<String> urls = uploadResults.stream().map(CompleteUploadResult::url).collect(Collectors.toSet());
             return PostCreatedResult.ofAggregate(post, urls);
         } catch (Exception e) {
             prepareUploadService.compensateUpload(command.id(), command.userId());

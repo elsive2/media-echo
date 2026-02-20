@@ -4,7 +4,8 @@ import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.AggregateRoot;
 import lombok.*;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Set;
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -17,17 +18,30 @@ public final class Post extends AggregateRoot {
     private final PostId id;
     private final String title;
     private final String description;
-    private final Set<TagId> tags;
-    private final Set<Media> images;
+    private final Collection<TagId> tags;
+    private final Collection<Media> images;
     private final UserId userId;
     private final PostStatus status;
 
     public static final int MAX_MEDIA_SIZE = 20;
     public static final int MAX_TAGS_COUNT = 50;
 
-    public static void validateInitPost(final int mediaSize) {
+    private static final List<String> ACCEPTABLE_EXTENSIONS = List.of(
+            "jpeg", "jpg", "png"
+    );
+
+    public static void validateInitPost(
+            final int mediaSize,
+            @NotNull final List<String> extensions
+    ) {
         if (mediaSize > MAX_MEDIA_SIZE) {
             throw new MaxMediaSizeExceededException(mediaSize, MAX_MEDIA_SIZE);
+        }
+
+        for (String extension : extensions) {
+            if (!ACCEPTABLE_EXTENSIONS.contains(extension)) {
+                throw new WrongUploadExtensionException(extension, ACCEPTABLE_EXTENSIONS);
+            }
         }
     }
 
@@ -35,8 +49,8 @@ public final class Post extends AggregateRoot {
             @NotNull Long id,
             @NotNull String title,
             @NotNull String description,
-            @NotNull Set<UUID> tags,
-            @NotNull Set<UUID> media,
+            @NotNull Collection<UUID> tags,
+            @NotNull Collection<Media> media,
             @NotNull UUID userId
     ) {
         PostId postId = new PostId(id);
@@ -50,7 +64,7 @@ public final class Post extends AggregateRoot {
                 .title(title)
                 .description(description)
                 .tags(tags.stream().map(TagId::new).collect(Collectors.toSet()))
-                .images(media.stream().map(mediaId -> Media.of(mediaId, postId)).collect(Collectors.toSet()))
+                .images(media)
                 .userId(new UserId(userId))
                 .status(PostStatus.PUBLISHED)
                 .build();
