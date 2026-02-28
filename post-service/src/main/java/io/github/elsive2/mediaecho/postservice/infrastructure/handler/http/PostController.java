@@ -53,6 +53,8 @@ public class PostController {
         );
     }
 
+    // TODO: Concurrent update / Look at cache strategies / Strategies of concurrent update (version how it works) / Thread-safety web container like webflux
+
     private @NonNull String getIdempKey(@NotNull UUID clientRequestId, @NotNull String prefix) {
         return prefix + ":" + USER_ID + ":" + clientRequestId;
     }
