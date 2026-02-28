@@ -6,6 +6,7 @@
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="FrameworkDetectionExcludesConfiguration">
     <file type="web" url="file://$PROJECT_DIR$/feed-service" />
+    <file type="web" url="file://$PROJECT_DIR$/feed-worker" />
     <file type="web" url="file://$PROJECT_DIR$/post-service" />
     <file type="web" url="file://$PROJECT_DIR$/shared" />
     <file type="web" url="file://$PROJECT_DIR$/shared-context" />
