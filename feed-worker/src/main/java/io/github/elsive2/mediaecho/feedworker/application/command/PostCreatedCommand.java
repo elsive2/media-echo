@@ -6,6 +6,6 @@ import java.util.UUID;
 
 public record PostCreatedCommand(
         @NotNull Long postId,
-        @NotNull UUID userId
+        @NotNull UUID authorId
 ) {
 }

@@ -18,6 +18,8 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 @Component
 public class OutboxEventScheduler {
+    public static final int MAX_EVENT_SIZE = 100;
+
     private final CassandraOutboxEventRepository outboxEventRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final OutboxTopicProperties outboxTopicProperties;
@@ -28,7 +30,7 @@ public class OutboxEventScheduler {
             timeUnit = TimeUnit.MINUTES
     )
     public void scheduler() {
-        PageRequest pageable = PageRequest.of(0, 100);
+        PageRequest pageable = PageRequest.of(0, MAX_EVENT_SIZE);
         List<OutboxEventEntity> outboxEvents = outboxEventRepository.findByKeyPublishedFalse(pageable);
 
         for (OutboxEventEntity outboxEvent : outboxEvents) {
