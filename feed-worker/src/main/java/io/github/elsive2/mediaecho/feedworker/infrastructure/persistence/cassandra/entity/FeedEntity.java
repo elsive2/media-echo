@@ -1,8 +1,11 @@
 package io.github.elsive2.mediaecho.feedworker.infrastructure.persistence.cassandra.entity;
 
+import io.github.elsive2.mediaecho.feedworker.domain.feed.Feed;
 import lombok.*;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.data.cassandra.core.cql.PrimaryKeyType;
 import org.springframework.data.cassandra.core.mapping.PrimaryKey;
+import org.springframework.data.cassandra.core.mapping.PrimaryKeyClass;
 import org.springframework.data.cassandra.core.mapping.PrimaryKeyColumn;
 import org.springframework.data.cassandra.core.mapping.Table;
 
@@ -21,6 +24,19 @@ public class FeedEntity {
     private UUID authorId;
     private Instant updatedAt;
 
+    @NotNull
+    public static FeedEntity fromAggregate(@NotNull Feed aggregate) {
+        return FeedEntity.builder()
+                .key(FeedKey.of(aggregate.getUserId().id()))
+                .postId(aggregate.getPostId().id())
+                .authorId(aggregate.getAuthorId().id())
+                .build();
+    }
+
+    @Builder
+    @PrimaryKeyClass
+    @NoArgsConstructor
+    @AllArgsConstructor
     @Data
     public static class FeedKey {
         @PrimaryKeyColumn(
@@ -36,5 +52,9 @@ public class FeedEntity {
                 ordinal = 1
         )
         private Instant createdAt;
+
+        public static FeedKey of(@NotNull UUID userId) {
+            return new FeedKey(userId, Instant.now());
+        }
     }
 }

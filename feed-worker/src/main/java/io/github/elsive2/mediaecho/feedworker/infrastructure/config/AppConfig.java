@@ -4,8 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.elsive2.mediaecho.feedworker.application.repository.CelebrityRepository;
 import io.github.elsive2.mediaecho.feedworker.application.repository.FeedRepository;
 import io.github.elsive2.mediaecho.feedworker.application.service.client.SubscriptionClient;
-import io.github.elsive2.mediaecho.feedworker.application.usecases.PostCreatedUseCase;
-import io.github.elsive2.mediaecho.feedworker.application.usecases.PostCreatedUseCaseImpl;
+import io.github.elsive2.mediaecho.feedworker.application.usecases.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,5 +22,15 @@ public class AppConfig {
             CelebrityRepository celebrityRepository
     ) {
         return new PostCreatedUseCaseImpl(subscriptionClient, feedRepository, celebrityRepository);
+    }
+
+    @Bean
+    public CelebrityRemovedUseCase celebrityRemovedUseCase(CelebrityRepository celebrityRepository) {
+        return new CelebrityRemovedUseCaseImpl(celebrityRepository);
+    }
+
+    @Bean
+    public CelebrityAddedUseCase celebrityAddedUseCase(CelebrityRepository celebrityRepository) {
+        return new CelebrityAddedUseCaseImpl(celebrityRepository);
     }
 }

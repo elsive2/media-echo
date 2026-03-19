@@ -16,7 +16,7 @@
     <file type="web" url="file://$PROJECT_DIR$/shared" />
     <file type="web" url="file://$PROJECT_DIR$/shared-context" />
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_22" project-jdk-name="openjdk-24" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>

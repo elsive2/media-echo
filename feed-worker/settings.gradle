@@ -1,1 +1,3 @@
 rootProject.name = 'feed-worker'
+
+includeBuild("../shared-context")

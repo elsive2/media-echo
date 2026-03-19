@@ -2,9 +2,12 @@ package io.github.elsive2.mediaecho.sharedcontext.infrastructure.autoconfig;
 
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.EventBus;
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
+import io.github.elsive2.mediaecho.sharedcontext.application.ports.InboxExecutorDbProvider;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.EventBusPublisher;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.InboxExecutor;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.SnowflakeIdGenerator;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
@@ -21,5 +24,11 @@ public class CommonServicesAutoConfiguration {
     @ConditionalOnMissingBean(EventBus.class)
     EventBusPublisher eventBus(final ApplicationEventPublisher publisher) {
         return new EventBusPublisher(publisher);
+    }
+
+    @Bean
+    @ConditionalOnBean(InboxExecutorDbProvider.class)
+    InboxExecutor idGenerator(InboxExecutorDbProvider dbProvider) {
+        return new InboxExecutor(dbProvider);
     }
 }
