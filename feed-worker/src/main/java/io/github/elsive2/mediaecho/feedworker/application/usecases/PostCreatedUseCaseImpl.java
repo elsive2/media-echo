@@ -27,25 +27,22 @@ public final class PostCreatedUseCaseImpl implements PostCreatedUseCase {
 
     @Override
     public void handle(@NotNull final PostCreatedCommand command) {
-        // Fan-out strategy
         if (celebrityRepository.has(command.authorId())) {
-            List<UUID> users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT);
-
-            while (!users.isEmpty()) {
-                List<Feed> feeds = new ArrayList<>();
-                for (UUID userId : users) {
-                    feeds.add(Feed.of(userId, command.authorId(), command.postId()));
-                }
-                feedRepository.batchSave(feeds);
-
-                users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT, users.getLast());
-            }
-        } else {
-            UUID celebrityId = command.authorId();
-
-            FeedCelebrity feedCelebrity = FeedCelebrity.of(celebrityId, command.postId());
-
+            FeedCelebrity feedCelebrity = FeedCelebrity.of(command.authorId(), command.postId());
             feedCelebrityRepository.save(feedCelebrity);
+            return;
+        }
+
+        List<UUID> users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT);
+
+        while (!users.isEmpty()) {
+            List<Feed> feeds = new ArrayList<>();
+            for (UUID userId : users) {
+                feeds.add(Feed.of(userId, command.authorId(), command.postId()));
+            }
+            feedRepository.batchSave(feeds);
+
+            users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT, users.getLast());
         }
     }
 }

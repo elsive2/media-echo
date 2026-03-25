@@ -27,9 +27,10 @@ public class FeedEntity {
     @NotNull
     public static FeedEntity fromAggregate(@NotNull Feed aggregate) {
         return FeedEntity.builder()
-                .key(FeedKey.of(aggregate.getUserId().id()))
+                .key(FeedKey.of(aggregate.getUserId().id(), aggregate.getCreatedAt()))
                 .postId(aggregate.getPostId().id())
                 .authorId(aggregate.getAuthorId().id())
+                .updatedAt(aggregate.getUpdatedAi())
                 .build();
     }
 
@@ -53,8 +54,8 @@ public class FeedEntity {
         )
         private Instant createdAt;
 
-        public static FeedKey of(@NotNull UUID userId) {
-            return new FeedKey(userId, Instant.now());
+        public static FeedKey of(@NotNull UUID userId, @NotNull Instant createdAt) {
+            return new FeedKey(userId, createdAt);
         }
     }
 }

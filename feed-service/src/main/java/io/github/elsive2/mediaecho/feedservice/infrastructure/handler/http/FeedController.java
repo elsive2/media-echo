@@ -1,6 +1,7 @@
 package io.github.elsive2.mediaecho.feedservice.infrastructure.handler.http;
 
 import io.github.elsive2.mediaecho.feedservice.application.query.FeedQuery;
+import io.github.elsive2.mediaecho.feedservice.application.result.FeedResult;
 import io.github.elsive2.mediaecho.feedservice.application.usecases.FeedQueryUseCase;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -21,13 +22,14 @@ public class FeedController {
     private final FeedQueryUseCase feedQueryUseCase;
 
     @GetMapping
-    public void feed(
+    public FeedResult feed(
             @RequestParam @NotNull UUID userId,
-            @RequestParam @Nullable Instant cursor,
-            @RequestParam @Range(from = 0, to = 1000) Integer limit
+            @RequestParam(required = false) @Nullable Instant userCursor,
+            @RequestParam(required = false) @Nullable Instant feedCursor,
+            @RequestParam(defaultValue = "20") @Range(from = 1, to = 1000) Integer limit
     ) {
-        FeedQuery query = new FeedQuery(userId, cursor, limit);
+        FeedQuery query = new FeedQuery(userId, userCursor, feedCursor, limit);
 
-        feedQueryUseCase.handle(query);
+        return feedQueryUseCase.handle(query);
     }
 }

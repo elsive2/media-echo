@@ -26,8 +26,9 @@ public class FeedCelebrityEntity {
     @NotNull
     public static FeedCelebrityEntity fromAggregate(@NotNull FeedCelebrity aggregate) {
         return FeedCelebrityEntity.builder()
-                .key(FeedCelebrityKey.of(aggregate.getCelebrityId().id()))
+                .key(FeedCelebrityKey.of(aggregate.getCelebrityId().id(), aggregate.getCreatedAt()))
                 .postId(aggregate.getPostId().id())
+                .updatedAt(aggregate.getUpdatedAi())
                 .build();
     }
 
@@ -51,8 +52,8 @@ public class FeedCelebrityEntity {
         )
         private Instant createdAt;
 
-        public static FeedCelebrityKey of(@NotNull UUID celebrityId) {
-            return new FeedCelebrityKey(celebrityId, Instant.now());
+        public static FeedCelebrityKey of(@NotNull UUID celebrityId, @NotNull Instant createdAt) {
+            return new FeedCelebrityKey(celebrityId, createdAt);
         }
     }
 }

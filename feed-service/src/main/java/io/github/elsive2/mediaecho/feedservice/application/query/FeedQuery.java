@@ -8,7 +8,8 @@ import java.util.UUID;
 
 public record FeedQuery(
         @NotNull UUID userId,
-        @Nullable Instant cursor,
+        @Nullable Instant userCursor,
+        @Nullable Instant feedCursor,
         int limit
 ) {
 }

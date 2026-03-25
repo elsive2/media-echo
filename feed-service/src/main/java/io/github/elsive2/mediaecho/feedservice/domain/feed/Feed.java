@@ -19,12 +19,23 @@ public final class Feed {
     private final Instant updatedAi;
 
     public static Feed of(UUID userId, UUID authorId, Long postId) {
+        Instant now = Instant.now();
+        return restore(userId, authorId, postId, now, now);
+    }
+
+    public static Feed restore(
+            UUID userId,
+            UUID authorId,
+            Long postId,
+            Instant createdAt,
+            Instant updatedAt
+    ) {
         return new Feed(
                 new UserId(userId),
                 new UserId(authorId),
                 new PostId(postId),
-                Instant.now(),
-                Instant.now()
+                createdAt,
+                updatedAt
         );
     }
 }

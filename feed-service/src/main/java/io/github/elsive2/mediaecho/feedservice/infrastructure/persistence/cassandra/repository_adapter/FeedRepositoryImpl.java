@@ -26,7 +26,7 @@ public final class FeedRepositoryImpl implements FeedRepository {
         Pageable pageable = CassandraPageRequest.of(0, limit);
 
         List<FeedEntity> entities;
-        if (cursor == null) {
+        if (cursor != null) {
             entities = cassandraFeedRepository.findByKeyUserIdAndKeyCreatedAtLessThanOrderByKeyCreatedAtDesc(userId, cursor, pageable);
         } else {
             entities = cassandraFeedRepository.findByKeyUserIdOrderByKeyCreatedAtDesc(userId, pageable);
@@ -34,10 +34,12 @@ public final class FeedRepositoryImpl implements FeedRepository {
 
         return entities
                 .stream()
-                .map(entity -> Feed.of(
+                .map(entity -> Feed.restore(
                         entity.getKey().getUserId(),
                         entity.getAuthorId(),
-                        entity.getPostId()
+                        entity.getPostId(),
+                        entity.getKey().getCreatedAt(),
+                        entity.getUpdatedAt()
                 ))
                 .collect(Collectors.toList());
     }
