@@ -96,6 +96,18 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
       KC_HEALTH_ENABLED: "true"
       KC_LOG_LEVEL: info
+
+  postgres:
+    image: postgres:18
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_media_echo:/var/lib/postgresql
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=media_echo
+
 #  nexus:
 #    image: sonatype/nexus3:3.68.1
 #    container_name: nexus
@@ -108,6 +120,7 @@ volumes:
   cassandra-node-1:
   nexus-data:
   kafka_data:
+  postgres_data_media_echo:
 
 networks:
   cassandra-net:

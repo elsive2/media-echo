@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.Instant;
 import java.util.UUID;
 
-@RequestMapping("/api/v1/feed")
+@RequestMapping("/api/feed")
 @RestController
 @RequiredArgsConstructor
 public class FeedController {

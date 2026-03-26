@@ -7,6 +7,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/media_echo.iml" filepath="$PROJECT_DIR$/.idea/media_echo.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/post-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/post-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/shared-context.main.iml" filepath="$PROJECT_DIR$/.idea/modules/shared-context.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/social-graph-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/social-graph-service.main.iml" />
     </modules>
   </component>
 </project>

@@ -72,9 +72,21 @@
         </option>
       </GradleProjectSettings>
       <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/shared-context" name="shared-context">
+                <projects>
+                  <project path="$PROJECT_DIR$/shared-context" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="externalProjectPath" value="$PROJECT_DIR$/social-graph-service" />
         <option name="modules">
           <set>
+            <option value="$PROJECT_DIR$/shared-context" />
             <option value="$PROJECT_DIR$/social-graph-service" />
           </set>
         </option>
