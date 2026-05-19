@@ -15,7 +15,7 @@ public class SubscribeUseCaseImpl implements SubscribeUseCase {
         Subscription subscription = Subscription.create(command.followeeId(), command.followerId());
 
         if (subscriptionRepository.exists(subscription)) {
-            throw new IllegalArgumentException("Subscription already exists - " + subscription);
+            return;
         }
 
         subscriptionRepository.save(subscription);

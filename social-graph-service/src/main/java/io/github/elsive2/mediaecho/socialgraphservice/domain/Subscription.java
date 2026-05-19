@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Getter
-@EqualsAndHashCode
+@EqualsAndHashCode(callSuper = false)
 @ToString
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Subscription extends AggregateRoot {

@@ -9,7 +9,7 @@ import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseC
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostCommitRequest;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostInitRequest;
 import io.github.elsive2.mediaecho.postservice.infrastructure.result.CachedPostInitResult;
-import io.github.elsive2.mediaecho.postservice.infrastructure.service.IdempotencyExecutor;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.IdempotencyExecutor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;

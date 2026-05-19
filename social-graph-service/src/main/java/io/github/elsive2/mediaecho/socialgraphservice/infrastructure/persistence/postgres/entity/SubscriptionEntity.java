@@ -19,10 +19,9 @@ import java.time.Instant;
                 @Index(name = "idx_subscription_followee_id", columnList = "followee_id")
         })
 public class SubscriptionEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EmbeddedId
     private SubscriptionEntityId id;
 
-    @Column(nullable = false)
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 }
