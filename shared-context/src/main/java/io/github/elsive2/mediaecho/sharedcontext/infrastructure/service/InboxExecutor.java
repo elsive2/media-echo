@@ -1,8 +1,9 @@
 package io.github.elsive2.mediaecho.sharedcontext.infrastructure.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.InboxExecutorDbProvider;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +21,7 @@ public class InboxExecutor {
         this.dbProvider = dbProvider;
     }
 
-    public void execute(Runnable func, String data) {
+    public void execute(Runnable func, String data) throws JsonProcessingException {
         JsonNode node = objectMapper.readTree(data);
 
         Optional<String> keyOpt = tryToGetKey(node);

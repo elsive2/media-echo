@@ -30,7 +30,8 @@ dependencies {
     implementation 'org.jetbrains:annotations:24.1.0'
     implementation 'org.springframework.boot:spring-boot-starter-data-cassandra'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-    implementation("io.github.elsive2.mediaecho:shared-context")
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'io.github.elsive2.mediaecho:shared-context'
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.projectlombok:lombok'

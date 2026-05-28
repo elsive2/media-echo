@@ -1,12 +1,12 @@
 package io.github.elsive2.mediaecho.sharedcontext.infrastructure.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdempotencyRepository;
 import io.github.elsive2.mediaecho.sharedcontext.domain.exception.RequestIsProcessingException;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.autoconfig.IdempotencyProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.springframework.util.StringUtils;
-import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 import java.util.concurrent.Callable;

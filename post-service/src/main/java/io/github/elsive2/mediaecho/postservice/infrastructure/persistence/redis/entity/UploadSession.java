@@ -3,6 +3,7 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.redis
 import io.github.elsive2.mediaecho.postservice.infrastructure.enums.UploadSessionState;
 import lombok.*;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.redis.core.RedisHash;
 
@@ -10,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@Builder(access = AccessLevel.PRIVATE)
 @Getter
 @ToString
 @EqualsAndHashCode
@@ -22,6 +22,17 @@ public class UploadSession {
     private @NotNull List<UploadSessionMedia> media;
     @Setter
     private @NotNull UploadSessionState state;
+
+    @Builder
+    public UploadSession(
+            @NotNull String id,
+            @Nullable List<UploadSessionMedia> media,
+            @NotNull UploadSessionState state
+    ) {
+        this.id = id;
+        this.media = media != null ? media : new ArrayList<>();
+        this.state = state;
+    }
 
     public record UploadSessionMedia(
             @NotNull UUID id,

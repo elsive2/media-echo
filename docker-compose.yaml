@@ -7,6 +7,7 @@ services:
       - 9042:9042
     networks:
       - cassandra-net
+      - observability
     environment:
       - CASSANDRA_START_RPC=true       # default
       - CASSANDRA_RPC_ADDRESS=0.0.0.0  # default
@@ -37,7 +38,7 @@ services:
       - "9000:9000"
       - "9001:9001"
     networks:
-      - mynet
+      - observability
 
   redis:
     image: redis:5.0.3
@@ -70,15 +71,13 @@ services:
     ports:
       - "29092:29092"
     networks:
-      - mynet
+      - observability
 
   kafka-ui:
     image: provectuslabs/kafka-ui
     container_name: kafka-ui
     ports:
       - "8085:8080"
-    networks:
-      - mynet
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: broker:9092
@@ -96,6 +95,8 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
       KC_HEALTH_ENABLED: "true"
       KC_LOG_LEVEL: info
+    networks:
+      - observability
 
   postgres:
     image: postgres:18
@@ -107,6 +108,8 @@ services:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_USER=postgres
       - POSTGRES_DB=media_echo
+    networks:
+      - observability
 
 #  nexus:
 #    image: sonatype/nexus3:3.68.1
@@ -125,6 +128,6 @@ volumes:
 networks:
   cassandra-net:
     driver: bridge
-  mynet:
-    driver: bridge
+  observability:
+    external: true
 

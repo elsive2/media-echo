@@ -120,7 +120,7 @@ public final class MinioPrepareUploadService implements PrepareUploadService {
             for (PostCommitCommand.MediaDto mediaEl : media) {
                 UploadSession.UploadSessionMedia uploadSessionMedia = groupedUploadSessionMedia.get(mediaEl.mediaId());
 
-                if (!StringUtils.hasText(uploadSessionMedia.uploadId())) {
+                if (uploadSessionMedia == null || !StringUtils.hasText(uploadSessionMedia.uploadId())) {
                     continue;
                 }
 

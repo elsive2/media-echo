@@ -17,6 +17,7 @@ Stack:
 - Saga
 - CQRS
 - DDD
+- Monitoring (Prometheus, Grafana)
 
 Find out:
 - Cassandra
