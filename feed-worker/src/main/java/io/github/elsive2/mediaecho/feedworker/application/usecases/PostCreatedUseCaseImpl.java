@@ -27,22 +27,22 @@ public final class PostCreatedUseCaseImpl implements PostCreatedUseCase {
 
     @Override
     public void handle(@NotNull final PostCreatedCommand command) {
-        if (celebrityRepository.has(command.authorId())) {
-            FeedCelebrity feedCelebrity = FeedCelebrity.of(command.authorId(), command.postId());
+        if (celebrityRepository.has(command.userId())) {
+            FeedCelebrity feedCelebrity = FeedCelebrity.of(command.userId(), command.id());
             feedCelebrityRepository.save(feedCelebrity);
             return;
         }
 
-        List<UUID> users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT);
+        List<UUID> users = subscriptionClient.getSubscribersByAuthorId(command.userId(), BATCH_FEED_LIMIT);
 
         while (!users.isEmpty()) {
             List<Feed> feeds = new ArrayList<>();
             for (UUID userId : users) {
-                feeds.add(Feed.of(userId, command.authorId(), command.postId()));
+                feeds.add(Feed.of(userId, command.userId(), command.id()));
             }
             feedRepository.batchSave(feeds);
 
-            users = subscriptionClient.getSubscribersByAuthorId(command.authorId(), BATCH_FEED_LIMIT, users.getLast());
+            users = subscriptionClient.getSubscribersByAuthorId(command.userId(), BATCH_FEED_LIMIT, users.getLast());
         }
     }
 }

@@ -5,7 +5,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 public record PostCreatedCommand(
-        @NotNull Long postId,
-        @NotNull UUID authorId
+        @NotNull String inboxKey,
+        @NotNull Long id,
+        @NotNull UUID userId
 ) {
 }

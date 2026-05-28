@@ -1,9 +1,9 @@
-package io.github.elsive2.mediaecho.sharedcontext.web;
+package io.github.elsive2.mediaecho.sharedcontext.infrastructure.web;
 
 import io.github.elsive2.mediaecho.sharedcontext.domain.exception.ClientException;
 import io.github.elsive2.mediaecho.sharedcontext.domain.exception.ConflictException;
 import io.github.elsive2.mediaecho.sharedcontext.domain.exception.SystemException;
-import io.github.elsive2.mediaecho.sharedcontext.web.dto.ErrorResponse;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.web.dto.ErrorResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;

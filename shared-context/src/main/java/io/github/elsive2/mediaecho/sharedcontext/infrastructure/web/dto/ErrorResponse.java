@@ -1,4 +1,4 @@
-package io.github.elsive2.mediaecho.sharedcontext.web.dto;
+package io.github.elsive2.mediaecho.sharedcontext.infrastructure.web.dto;
 
 
 import io.github.elsive2.mediaecho.sharedcontext.domain.exception.DomainException;

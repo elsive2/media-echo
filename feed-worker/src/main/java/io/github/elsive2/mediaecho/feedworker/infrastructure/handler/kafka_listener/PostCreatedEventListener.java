@@ -7,6 +7,7 @@ import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.InboxExe
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 
 @RequiredArgsConstructor
@@ -21,9 +22,11 @@ public class PostCreatedEventListener {
             topics = "${app.kafka.post-created.topic}",
             groupId = "${app.kafka.consumer-group}"
     )
-    public void listen(String data) {
+    public void listen(String data, Acknowledgment ack) {
         PostCreatedCommand command = objectMapper.readValue(data, PostCreatedCommand.class);
 
         inboxExecutor.execute(() -> useCase.handle(command), data);
+
+        ack.acknowledge();
     }
 }

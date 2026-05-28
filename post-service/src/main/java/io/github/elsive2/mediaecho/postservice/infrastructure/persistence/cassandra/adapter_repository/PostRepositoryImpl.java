@@ -2,6 +2,7 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassa
 
 import io.github.elsive2.mediaecho.postservice.application.ports.PostRepository;
 import io.github.elsive2.mediaecho.postservice.domain.post.*;
+import io.github.elsive2.mediaecho.postservice.infrastructure.dto.async.PostCreatedAsyncMessageDto;
 import io.github.elsive2.mediaecho.postservice.infrastructure.enums.OutboxEventType;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity.OutboxEventEntity;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity.PostEntity;
@@ -24,10 +25,11 @@ public class PostRepositoryImpl implements PostRepository {
     public void save(@NotNull final Post post) {
         PostEntity postEntity = toEntity(post);
 
+        PostCreatedAsyncMessageDto asyncMessageDto = PostCreatedAsyncMessageDto.ofAggregate(post);
         OutboxEventEntity outboxEventEntity = OutboxEventEntity.of(
                 post.getClass(),
                 OutboxEventType.POST_CREATED,
-                objectMapper.writeValueAsString(post.getId())
+                objectMapper.writeValueAsString(asyncMessageDto)
         );
 
         cassandraTemplate.batchOps()

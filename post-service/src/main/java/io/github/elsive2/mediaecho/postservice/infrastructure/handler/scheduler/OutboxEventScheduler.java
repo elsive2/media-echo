@@ -26,7 +26,7 @@ public class OutboxEventScheduler {
     private final CustomOutboxEventRepository customOutboxEventRepository;
 
     @Scheduled(
-            fixedDelayString = "${app.scheduler.outbox-event.minutes}",
+            fixedDelayString = "${app.scheduler.outbox-event.minutes:2}",
             timeUnit = TimeUnit.MINUTES
     )
     public void scheduler() {

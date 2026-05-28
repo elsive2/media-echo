@@ -1,9 +1,10 @@
 package io.github.elsive2.mediaecho.sharedcontext.infrastructure.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.InboxExecutorDbProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +14,7 @@ public class InboxExecutor {
             "inboxKey",
             "inbox_key"
     );
+    private static final Logger log = LoggerFactory.getLogger(InboxExecutor.class);
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final InboxExecutorDbProvider dbProvider;
@@ -21,7 +23,7 @@ public class InboxExecutor {
         this.dbProvider = dbProvider;
     }
 
-    public void execute(Runnable func, String data) throws JsonProcessingException {
+    public void execute(Runnable func, String data) {
         JsonNode node = objectMapper.readTree(data);
 
         Optional<String> keyOpt = tryToGetKey(node);
@@ -33,19 +35,20 @@ public class InboxExecutor {
             boolean exists = dbProvider.existsByKey(keyOpt.get());
 
             if (exists) {
-                throw new IllegalStateException(String.format("Key %s already handled", keyOpt.get()));
+                log.warn(String.format("Key %s already handled", keyOpt.get()));
+                return;
             }
 
-            dbProvider.saveKey(keyOpt.get());
-
             func.run();
+
+            dbProvider.saveKey(keyOpt.get());
         }
     }
 
     private Optional<String> tryToGetKey(JsonNode node) {
         for (String key : POSSIBLE_KEY_NAMES) {
             if (node.has(key)) {
-                return Optional.of(key);
+                return Optional.of(node.get(key).stringValue());
             }
         }
         return Optional.empty();
