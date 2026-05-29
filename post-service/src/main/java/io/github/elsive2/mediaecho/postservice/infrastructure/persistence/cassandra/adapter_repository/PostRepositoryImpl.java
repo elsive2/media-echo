@@ -1,11 +1,13 @@
 package io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.adapter_repository;
 
 import io.github.elsive2.mediaecho.postservice.application.ports.PostRepository;
-import io.github.elsive2.mediaecho.postservice.domain.post.*;
-import io.github.elsive2.mediaecho.postservice.infrastructure.dto.async.PostCreatedAsyncMessageDto;
+import io.github.elsive2.mediaecho.postservice.domain.post.Media;
+import io.github.elsive2.mediaecho.postservice.domain.post.Post;
+import io.github.elsive2.mediaecho.postservice.domain.post.TagId;
 import io.github.elsive2.mediaecho.postservice.infrastructure.enums.OutboxEventType;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity.OutboxEventEntity;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.entity.PostEntity;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.dto.async.PostCreatedAsyncCommand;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.cassandra.core.CassandraTemplate;
@@ -25,7 +27,7 @@ public class PostRepositoryImpl implements PostRepository {
     public void save(@NotNull final Post post) {
         PostEntity postEntity = toEntity(post);
 
-        PostCreatedAsyncMessageDto asyncMessageDto = PostCreatedAsyncMessageDto.ofAggregate(post);
+        PostCreatedAsyncCommand asyncMessageDto = PostCreatedAsyncCommand.ofAggregate(post);
         OutboxEventEntity outboxEventEntity = OutboxEventEntity.of(
                 post.getClass(),
                 OutboxEventType.POST_CREATED,

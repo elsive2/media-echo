@@ -1,8 +1,8 @@
 package io.github.elsive2.mediaecho.feedworker.infrastructure.handler.kafka_listener;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.github.elsive2.mediaecho.feedworker.application.command.CelebrityAddedCommand;
 import io.github.elsive2.mediaecho.feedworker.application.usecases.CelebrityAddedUseCase;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.dto.async.CelebrityAddedAsyncCommand;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.InboxExecutor;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -24,9 +24,7 @@ public class CelebrityAddedEventListener {
             topics = "${app.kafka.celebrity-added.topic}",
             groupId = "${app.kafka.consumer-group}"
     )
-    public void listen(String data) {
-        CelebrityAddedCommand command = objectMapper.readValue(data, CelebrityAddedCommand.class);
-
-        inboxExecutor.execute(() -> useCase.handle(command), data);
+    public void listen(CelebrityAddedAsyncCommand event) {
+        inboxExecutor.execute(() -> useCase.handle(event), event);
     }
 }

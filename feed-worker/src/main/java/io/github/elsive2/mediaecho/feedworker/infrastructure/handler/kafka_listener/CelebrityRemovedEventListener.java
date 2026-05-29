@@ -1,8 +1,8 @@
 package io.github.elsive2.mediaecho.feedworker.infrastructure.handler.kafka_listener;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.github.elsive2.mediaecho.feedworker.application.command.CelebrityRemovedCommand;
 import io.github.elsive2.mediaecho.feedworker.application.usecases.CelebrityRemovedUseCase;
+import io.github.elsive2.mediaecho.sharedcontext.infrastructure.dto.async.CelebrityRemovedAsyncCommand;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.InboxExecutor;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -21,9 +21,7 @@ public class CelebrityRemovedEventListener {
             topics = "${app.kafka.celebrity-removed.topic}",
             groupId = "${app.kafka.consumer-group}"
     )
-    public void listen(String data) {
-        CelebrityRemovedCommand command = objectMapper.readValue(data, CelebrityRemovedCommand.class);
-
-        inboxExecutor.execute(() -> useCase.handle(command), data);
+    public void listen(CelebrityRemovedAsyncCommand event) {
+        inboxExecutor.execute(() -> useCase.handle(event), event);
     }
 }

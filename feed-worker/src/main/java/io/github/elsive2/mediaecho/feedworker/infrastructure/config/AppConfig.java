@@ -5,7 +5,9 @@ import io.github.elsive2.mediaecho.feedworker.application.repository.CelebrityRe
 import io.github.elsive2.mediaecho.feedworker.application.repository.FeedCelebrityRepository;
 import io.github.elsive2.mediaecho.feedworker.application.repository.FeedRepository;
 import io.github.elsive2.mediaecho.feedworker.application.service.client.SubscriptionClient;
-import io.github.elsive2.mediaecho.feedworker.application.usecases.*;
+import io.github.elsive2.mediaecho.feedworker.application.usecases.CelebrityAddedUseCase;
+import io.github.elsive2.mediaecho.feedworker.application.usecases.CelebrityRemovedUseCase;
+import io.github.elsive2.mediaecho.feedworker.application.usecases.PostCreatedUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,7 +25,7 @@ public class AppConfig {
             CelebrityRepository celebrityRepository,
             FeedCelebrityRepository feedCelebrityRepository
     ) {
-        return new PostCreatedUseCaseImpl(
+        return new PostCreatedUseCase(
                 subscriptionClient,
                 feedRepository,
                 celebrityRepository,
@@ -33,11 +35,11 @@ public class AppConfig {
 
     @Bean
     public CelebrityRemovedUseCase celebrityRemovedUseCase(CelebrityRepository celebrityRepository) {
-        return new CelebrityRemovedUseCaseImpl(celebrityRepository);
+        return new CelebrityRemovedUseCase(celebrityRepository);
     }
 
     @Bean
     public CelebrityAddedUseCase celebrityAddedUseCase(CelebrityRepository celebrityRepository) {
-        return new CelebrityAddedUseCaseImpl(celebrityRepository);
+        return new CelebrityAddedUseCase(celebrityRepository);
     }
 }

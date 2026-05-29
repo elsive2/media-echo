@@ -6,7 +6,5 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public interface NotificationRepository {
-    void save(@NotNull Notification notification);
-
     void saveAll(@NotNull List<Notification> notifications);
 }
