@@ -12,12 +12,13 @@
   <component name="FrameworkDetectionExcludesConfiguration">
     <file type="web" url="file://$PROJECT_DIR$/feed-service" />
     <file type="web" url="file://$PROJECT_DIR$/feed-worker" />
+    <file type="web" url="file://$PROJECT_DIR$/notification-service" />
     <file type="web" url="file://$PROJECT_DIR$/post-service" />
     <file type="web" url="file://$PROJECT_DIR$/shared" />
     <file type="web" url="file://$PROJECT_DIR$/shared-context" />
     <file type="web" url="file://$PROJECT_DIR$/social-graph-service" />
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_22" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>

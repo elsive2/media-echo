@@ -1,6 +1,8 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
 import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.AggregateRoot;
+import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.PostId;
+import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.UserId;
 import lombok.*;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,6 +24,7 @@ public final class Post extends AggregateRoot {
     private final Collection<Media> images;
     private final UserId userId;
     private final PostStatus status;
+    // TODO: createdAt, updatedAt
 
     public static final int MAX_MEDIA_SIZE = 20;
     public static final int MAX_TAGS_COUNT = 50;

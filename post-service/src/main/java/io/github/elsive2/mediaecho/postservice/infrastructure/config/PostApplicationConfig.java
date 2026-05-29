@@ -2,9 +2,7 @@ package io.github.elsive2.mediaecho.postservice.infrastructure.config;
 
 import io.github.elsive2.mediaecho.postservice.application.ports.PrepareUploadService;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUseCase;
-import io.github.elsive2.mediaecho.postservice.application.usecases.PostCommitUseCaseImpl;
 import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCase;
-import io.github.elsive2.mediaecho.postservice.application.usecases.PostInitUseCaseImpl;
 import io.github.elsive2.mediaecho.postservice.infrastructure.persistence.cassandra.adapter_repository.PostRepositoryImpl;
 import io.github.elsive2.mediaecho.sharedcontext.application.ports.IdGenerator;
 import io.github.elsive2.mediaecho.sharedcontext.infrastructure.service.EventBusPublisher;
@@ -18,7 +16,7 @@ public class PostApplicationConfig {
             final IdGenerator idGenerator,
             final PrepareUploadService prepareUploadService
     ) {
-        return new PostInitUseCaseImpl(idGenerator, prepareUploadService);
+        return new PostInitUseCase(idGenerator, prepareUploadService);
     }
 
     @Bean
@@ -27,7 +25,7 @@ public class PostApplicationConfig {
             final PostRepositoryImpl postRepository,
             final EventBusPublisher eventBusPublisher
     ) {
-        return new PostCommitUseCaseImpl(prepareUploadService, postRepository, eventBusPublisher);
+        return new PostCommitUseCase(prepareUploadService, postRepository, eventBusPublisher);
     }
 
 

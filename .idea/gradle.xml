@@ -55,6 +55,26 @@
             </builds>
           </compositeBuild>
         </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/notification-service" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/notification-service" />
+            <option value="$PROJECT_DIR$/shared-context" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/shared-context" name="shared-context">
+                <projects>
+                  <project path="$PROJECT_DIR$/shared-context" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="externalProjectPath" value="$PROJECT_DIR$/post-service" />
         <option name="modules">
           <set>

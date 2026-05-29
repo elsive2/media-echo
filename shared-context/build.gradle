@@ -24,6 +24,7 @@ dependencyManagement {
 }
 
 dependencies {
+    api 'org.jetbrains:annotations:24.1.0'
     api 'org.springframework.boot:spring-boot-autoconfigure'
     compileOnly 'org.springframework.boot:spring-boot-starter-jackson'
     compileOnly 'org.springframework.boot:spring-boot-starter'

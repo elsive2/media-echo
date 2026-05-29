@@ -1,5 +1,6 @@
 package io.github.elsive2.mediaecho.postservice.domain.post;
 
+import io.github.elsive2.mediaecho.sharedcontext.domain.aggregate.PostId;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 

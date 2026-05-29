@@ -2,6 +2,7 @@ package io.github.elsive2.mediaecho.postservice.application.result;
 
 import io.github.elsive2.mediaecho.postservice.domain.post.Post;
 import io.github.elsive2.mediaecho.postservice.domain.post.TagId;
+import io.github.elsive2.mediaecho.sharedcontext.application.result.UseCaseResult;
 import lombok.Builder;
 import org.jetbrains.annotations.NotNull;
 
@@ -15,7 +16,7 @@ public record PostCreatedResult(
         @NotNull String description,
         @NotNull Set<String> imageUrls,
         @NotNull Set<String> tags
-) {
+) implements UseCaseResult {
     @NotNull
     public static PostCreatedResult ofAggregate(@NotNull final Post post, @NotNull Set<String> urls) {
         return PostCreatedResult.builder()

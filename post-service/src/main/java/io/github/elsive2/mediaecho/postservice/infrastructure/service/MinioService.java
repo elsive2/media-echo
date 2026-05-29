@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
@@ -113,7 +112,7 @@ public class MinioService {
                             .build()
             );
         } catch (ErrorResponseException e) {
-            // Object already deleted → idempotent success
+            // Object already deleted → idempotent isSuccess
             if ("NoSuchKey".equals(e.errorResponse().code())) {
                 return;
             }

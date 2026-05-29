@@ -2,6 +2,7 @@ package io.github.elsive2.mediaecho.postservice.application.command;
 
 import io.github.elsive2.mediaecho.postservice.application.dto.PartDto;
 import io.github.elsive2.mediaecho.postservice.infrastructure.dto.request.PostCommitRequest;
+import io.github.elsive2.mediaecho.sharedcontext.application.command.Command;
 import lombok.Builder;
 import org.jetbrains.annotations.NotNull;
 
@@ -17,7 +18,7 @@ public record PostCommitCommand(
         @NotNull Set<UUID> tags,
         @NotNull List<MediaDto> media,
         @NotNull UUID userId
-) {
+) implements Command {
     public record MediaDto(
             @NotNull UUID mediaId,
             @NotNull List<PartDto> parts
