@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/feed-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/feed-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/feed-worker.main.iml" filepath="$PROJECT_DIR$/.idea/modules/feed-worker.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/media_echo.iml" filepath="$PROJECT_DIR$/.idea/media_echo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/notification-service/notification-service.iml" filepath="$PROJECT_DIR$/notification-service/notification-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/post-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/post-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/shared-context.main.iml" filepath="$PROJECT_DIR$/.idea/modules/shared-context.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/social-graph-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/social-graph-service.main.iml" />
